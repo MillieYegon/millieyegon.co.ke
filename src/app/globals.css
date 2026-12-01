@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --muted: #5b6170;
+  --line: #e3e3dc;
+  --accent: #0f766e;
+  --accent-soft: #d8efe9;
+  --code-bg: #14171c;
+  --code-ink: #e6e8ec;
+}
+
+/* Light is the default. Dark only when the visitor picks it with the toggle. */
+:root[data-theme="dark"] {
+  --bg: #0e1013;
+  --surface: #15181d;
+  --ink: #eceef1;
+  --muted: #9aa1ad;
+  --line: #262a31;
+  --accent: #4fd1b5;
+  --accent-soft: #123a33;
+  --code-bg: #0a0c0f;
+  --code-ink: #e6e8ec;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); }
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }

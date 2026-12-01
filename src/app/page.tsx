@@ -1,0 +1,160 @@
+import Link from "next/link";
+import { Section } from "@/components/Section";
+import { caseStudies } from "@/content/case-studies";
+import { expertise, headlineStats, journey, profile, projects, recommendations } from "@/content/site";
+
+export default function Home() {
+  const quotes = recommendations.filter((r) => r.quote.trim());
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="mx-auto max-w-5xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+        <p className="font-mono text-sm text-accent">{profile.tagline}</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+          {profile.name}
+        </h1>
+        <p className="mt-3 text-xl font-medium sm:text-2xl">{profile.title}.</p>
+        <p className="mt-1 text-xl text-muted sm:text-2xl">{profile.positioning}.</p>
+        <p className="mt-6 max-w-2xl text-lg text-muted">{profile.summary}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/#case-studies" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white dark:text-bg">
+            Read the case studies
+          </Link>
+          <a href={profile.github} className="rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">
+            GitHub
+          </a>
+        </div>
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4" data-testid="stats">
+          {headlineStats.map((s) => (
+            <div key={s.label} className="bg-surface p-5">
+              <dt className="text-sm text-muted">{s.label}</dt>
+              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+                {s.value}
+                {s.unit && <span className="ml-1 text-base font-normal text-muted">{s.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <Section id="about" eyebrow="About me" title="From hardware labs to quality engineering">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+          <div className="space-y-4 text-muted">
+            <p>
+              I’m an Electrical and Telecommunication Engineer by training. My career started in hardware and product testing at
+              M-KOPA, where I tested financed smartphones and pay-as-you-go solar systems, and moved into software quality engineering
+              and QA leadership at Sitemate.
+            </p>
+            <p>
+              Over the past seven years I’ve worked across hardware, web, mobile and API testing. I’ve built automation frameworks from
+              scratch and led work to improve regression coverage, release confidence and engineering efficiency.
+            </p>
+            <p>
+              I’m particularly interested in where AI and quality engineering meet: using AI to improve how we test, and finding
+              reliable ways to test AI-powered products.
+            </p>
+            <p>
+              I care about the user experience, and I believe quality is an engineering responsibility, not only a QA one.
+            </p>
+          </div>
+          <ol className="relative space-y-8 border-l border-line pl-6" data-testid="journey">
+            {journey.map((j) => (
+              <li key={j.role + j.period} className="relative">
+                <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
+                <p className="font-mono text-xs text-muted">{j.period}</p>
+                <h3 className="mt-1 font-semibold">
+                  {j.role} · <span className="text-muted">{j.org}</span>
+                </h3>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted">
+                  {j.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      <Section id="expertise" eyebrow="Skills" title="Technical expertise">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {expertise.map((e) => (
+            <div key={e.area} className="rounded-2xl border border-line bg-surface p-5">
+              <h3 className="font-semibold">{e.area}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {e.items.map((i) => (
+                  <li key={i} className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-ink">{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="case-studies" eyebrow="Case studies" title="Selected case studies">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {caseStudies.map((c, i) => (
+            <Link
+              key={c.slug}
+              href={`/case-studies/${c.slug}`}
+              className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition hover:border-accent"
+              data-testid="case-study-card"
+            >
+              <span className="font-mono text-xs text-muted">0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-semibold leading-snug">{c.title}</h3>
+              <p className="mt-3 flex-1 text-sm text-muted">{c.summary}</p>
+              <p className="mt-5 text-2xl font-semibold text-accent">{c.results[0].value}</p>
+              <p className="text-xs text-muted">{c.results[0].label}</p>
+              <span className="mt-5 text-sm font-medium group-hover:underline">Read case study →</span>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted">
+          All code shown is original demonstration code written for this site. No employer code or confidential information is published.
+        </p>
+      </Section>
+
+      <Section id="projects" eyebrow="Open source" title="Open-source projects">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <a key={p.name} href={p.href} className="rounded-2xl border border-line bg-surface p-5 transition hover:border-accent" data-testid="project-card">
+              <h3 className="font-semibold">{p.name} ↗</h3>
+              <p className="mt-2 text-sm text-muted">{p.blurb}</p>
+              <p className="mt-4 font-mono text-xs text-muted">{p.tags.join(" · ")}</p>
+            </a>
+          ))}
+        </div>
+      </Section>
+
+      {quotes.length > 0 && (
+        <Section id="recommendations" eyebrow="Recommendations" title="What colleagues say">
+          <div className="grid gap-4 md:grid-cols-2">
+            {quotes.map((q) => (
+              <figure key={q.name} className="rounded-2xl border border-line bg-surface p-6">
+                <blockquote className="text-ink">“{q.quote}”</blockquote>
+                <figcaption className="mt-4 text-sm text-muted">
+                  <span className="font-medium text-ink">{q.name}</span>
+                  {q.role && ` · ${q.role}`}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted">
+            Full recommendations on <a className="underline" href={profile.linkedin}>LinkedIn</a>.
+          </p>
+        </Section>
+      )}
+
+      <Section id="contact" eyebrow="Contact" title="Let’s connect">
+        <p className="max-w-2xl text-muted">
+          I’m open to Senior QA, QA Automation and Quality Engineering roles, remote or in Nairobi.
+        </p>
+        <ul className="mt-6 flex flex-wrap gap-3" data-testid="contact-links">
+          <li><a href={`mailto:${profile.email}`} className="inline-block rounded-full bg-ink px-5 py-2.5 font-medium text-bg">Email me</a></li>
+          <li><a href={profile.linkedin} className="inline-block rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">LinkedIn</a></li>
+          <li><a href={profile.github} className="inline-block rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">GitHub</a></li>
+          <li><a href={profile.cvPath} download="Millicent-Chepkirui-CV.pdf" className="inline-block rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">Download CV</a></li>
+        </ul>
+      </Section>
+    </>
+  );
+}

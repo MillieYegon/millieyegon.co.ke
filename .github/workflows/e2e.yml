@@ -1,0 +1,27 @@
+name: E2E tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *" # daily check against the live site
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint && npm run typecheck
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Run against local build (push/PR) or production (schedule)
+        run: npx playwright test
+        env:
+          BASE_URL: ${{ github.event_name == 'schedule' && 'https://millieyegon.co.ke' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report, retention-days: 14 }
