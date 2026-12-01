@@ -14,8 +14,8 @@ export default function Home() {
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
           {profile.name}
         </h1>
-        <p className="mt-3 text-xl font-medium sm:text-2xl">{profile.title}.</p>
-        <p className="mt-1 text-xl text-muted sm:text-2xl">{profile.positioning}.</p>
+        <p className="mt-3 text-xl font-medium sm:text-2xl" data-test="hero-title">{profile.title}.</p>
+        <p className="mt-1 text-xl text-muted sm:text-2xl" data-test="hero-positioning">{profile.positioning}.</p>
         <p className="mt-6 max-w-2xl text-lg text-muted">{profile.summary}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#case-studies" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white dark:text-bg">
@@ -25,7 +25,7 @@ export default function Home() {
             GitHub
           </a>
         </div>
-        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4" data-testid="stats">
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4" data-test="stats">
           {headlineStats.map((s) => (
             <div key={s.label} className="bg-surface p-5">
               <dt className="text-sm text-muted">{s.label}</dt>
@@ -58,7 +58,7 @@ export default function Home() {
               I care about the user experience, and I believe quality is an engineering responsibility, not only a QA one.
             </p>
           </div>
-          <ol className="relative space-y-8 border-l border-line pl-6" data-testid="journey">
+          <ol className="relative space-y-8 border-l border-line pl-6" data-test="journey">
             {journey.map((j) => (
               <li key={j.role + j.period} className="relative">
                 <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
@@ -97,7 +97,7 @@ export default function Home() {
               key={c.slug}
               href={`/case-studies/${c.slug}`}
               className="group flex flex-col rounded-2xl border border-line bg-surface p-6 transition hover:border-accent"
-              data-testid="case-study-card"
+              data-test="case-study-card"
             >
               <span className="font-mono text-xs text-muted">0{i + 1}</span>
               <h3 className="mt-3 text-lg font-semibold leading-snug">{c.title}</h3>
@@ -116,7 +116,7 @@ export default function Home() {
       <Section id="projects" eyebrow="Open source" title="Open-source projects">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <a key={p.name} href={p.href} className="rounded-2xl border border-line bg-surface p-5 transition hover:border-accent" data-testid="project-card">
+            <a key={p.name} href={p.href} className="rounded-2xl border border-line bg-surface p-5 transition hover:border-accent" data-test="project-card">
               <h3 className="font-semibold">{p.name} ↗</h3>
               <p className="mt-2 text-sm text-muted">{p.blurb}</p>
               <p className="mt-4 font-mono text-xs text-muted">{p.tags.join(" · ")}</p>
@@ -129,7 +129,7 @@ export default function Home() {
         <Section id="recommendations" eyebrow="Recommendations" title="What colleagues say">
           <div className="grid gap-4 md:grid-cols-2">
             {quotes.map((q) => (
-              <figure key={q.name} className="rounded-2xl border border-line bg-surface p-6">
+              <figure key={q.name} className="rounded-2xl border border-line bg-surface p-6" data-test="recommendation">
                 <blockquote className="text-ink">“{q.quote}”</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-medium text-ink">{q.name}</span>
@@ -148,7 +148,7 @@ export default function Home() {
         <p className="max-w-2xl text-muted">
           I’m open to Senior QA, QA Automation and Quality Engineering roles, remote or in Nairobi.
         </p>
-        <ul className="mt-6 flex flex-wrap gap-3" data-testid="contact-links">
+        <ul className="mt-6 flex flex-wrap gap-3" data-test="contact-links">
           <li><a href={`mailto:${profile.email}`} className="inline-block rounded-full bg-ink px-5 py-2.5 font-medium text-bg">Email me</a></li>
           <li><a href={profile.linkedin} className="inline-block rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">LinkedIn</a></li>
           <li><a href={profile.github} className="inline-block rounded-full border border-line px-5 py-2.5 font-medium hover:border-ink">GitHub</a></li>

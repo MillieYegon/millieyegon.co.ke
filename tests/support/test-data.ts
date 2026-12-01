@@ -1,0 +1,26 @@
+// Expected content comes from the same source the site renders, so tests never drift from the copy.
+import { caseStudies } from "../../src/content/case-studies";
+import { profile } from "../../src/content/site";
+
+export { caseStudies, profile };
+
+export const HOME_SECTION_HEADINGS = [
+  "From hardware labs to quality engineering",
+  "Technical expertise",
+  "Selected case studies",
+  "Open-source projects",
+  "Let’s connect",
+] as const;
+
+export const CASE_STUDY_SECTION_HEADINGS = ["The problem", "What I did", "Outcome", "Lessons learned"] as const;
+
+export const ROUTES = {
+  home: "/",
+  caseStudy: (slug: string) => `/case-studies/${slug}`,
+  missingCaseStudy: "/case-studies/does-not-exist",
+  cv: profile.cvPath,
+  sitemap: "/sitemap.xml",
+  robots: "/robots.txt",
+} as const;
+
+export const ALL_PAGES = [ROUTES.home, ...caseStudies.map((c) => ROUTES.caseStudy(c.slug))];

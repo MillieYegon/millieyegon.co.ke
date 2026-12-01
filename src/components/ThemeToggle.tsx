@@ -31,7 +31,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      data-testid="theme-toggle"
+      data-test="theme-toggle"
       className="grid h-8 w-8 place-items-center rounded-full border border-line text-muted hover:border-ink hover:text-ink"
     >
       {theme === "dark" ? (

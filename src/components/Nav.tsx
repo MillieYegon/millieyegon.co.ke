@@ -27,7 +27,7 @@ export function Nav() {
         </ul>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
-          <a href={profile.cvPath} download="Millicent-Chepkirui-CV.pdf" className="whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-bg hover:opacity-90" data-testid="nav-cv">
+          <a href={profile.cvPath} download="Millicent-Chepkirui-CV.pdf" className="whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-bg hover:opacity-90" data-test="nav-cv">
             Download CV
           </a>
         </div>

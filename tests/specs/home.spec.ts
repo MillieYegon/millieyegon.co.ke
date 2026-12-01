@@ -1,0 +1,47 @@
+import { test, expect } from "../fixtures";
+import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, profile } from "../support/test-data";
+
+test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
+  test.beforeEach(async ({ homePage }) => {
+    await homePage.open();
+  });
+
+  test("Verify that the hero shows name, title, positioning and headline metrics", async ({ page, homePage }) => {
+    await expect(page).toHaveTitle(new RegExp(profile.title));
+    await expect(homePage.heroHeading).toHaveText(profile.name);
+    await expect(homePage.heroTitleText).toHaveText(`${profile.title}.`);
+    await expect(homePage.heroPositioningText).toHaveText(`${profile.positioning}.`);
+    await expect(homePage.statsList).toContainText("60 → <20");
+  });
+
+  test("Verify that every main section is shown", async ({ homePage }) => {
+    for (const heading of HOME_SECTION_HEADINGS) {
+      await expect(homePage.sectionHeading(heading)).toBeVisible();
+    }
+  });
+
+  test("Verify that there is one card per case study", async ({ homePage }) => {
+    await expect(homePage.caseStudyCards).toHaveCount(caseStudies.length);
+  });
+
+  test("Verify that contact links point to email, LinkedIn and GitHub", async ({ homePage }) => {
+    await expect(homePage.contactEmailLink).toHaveAttribute("href", `mailto:${profile.email}`);
+    await expect(homePage.contactLinkedInLink).toHaveAttribute("href", profile.linkedin);
+    await expect(homePage.contactGitHubLink).toHaveAttribute("href", profile.github);
+  });
+
+  test("Verify that the CV downloads as a PDF", async ({ homePage, request }) => {
+    const response = await request.get(ROUTES.cv);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+
+    const download = await homePage.downloadCvFromContact();
+    expect(download.suggestedFilename()).toMatch(/\.pdf$/);
+  });
+
+  test("Verify that no empty recommendation quote is published", async ({ homePage }) => {
+    for (const quote of await homePage.recommendationQuotes.all()) {
+      await expect(quote).not.toHaveText(/^“\s*”$/);
+    }
+  });
+});

@@ -31,7 +31,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <p className="mt-4 text-lg text-muted">{study.summary}</p>
       <p className="mt-4 font-mono text-xs text-muted">{study.stack.join(" · ")}</p>
 
-      <dl className={`mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line ${study.results.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`} data-testid="results">
+      <dl className={`mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line ${study.results.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`} data-test="results">
         {study.results.map((r) => (
           <div key={r.label} className="bg-surface p-5">
             <dd className="text-2xl font-semibold text-accent">{r.value}</dd>
