@@ -1,5 +1,5 @@
 import { test, expect } from "../fixtures";
-import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, profile } from "../support/test-data";
+import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, headlineStats, profile } from "../support/test-data";
 
 test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
   test.beforeEach(async ({ homePage }) => {
@@ -11,7 +11,9 @@ test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
     await expect(homePage.heroHeading).toHaveText(profile.name);
     await expect(homePage.heroTitleText).toHaveText(`${profile.title}.`);
     await expect(homePage.heroPositioningText).toHaveText(`${profile.positioning}.`);
-    await expect(homePage.statsList).toContainText("60 → <20");
+    for (const stat of headlineStats) {
+      await expect(homePage.statsList).toContainText(stat.value);
+    }
   });
 
   test("Verify that every main section is shown", async ({ homePage }) => {

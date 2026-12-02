@@ -19,10 +19,10 @@ export const profile = {
 };
 
 export const headlineStats = [
-  { value: "60 → <20", unit: "min", label: "Web regression runtime" },
-  { value: "2.5×", unit: "", label: "Web automation coverage" },
-  { value: "7 → 20", unit: "", label: "Post-deploy smoke scenarios" },
-  { value: "479", unit: "", label: "Mobile regression scenarios audited" },
+  { value: ">66%", unit: "", label: "Faster regression runs" },
+  { value: "~3×", unit: "", label: "Automated regression cases" },
+  { value: "~3×", unit: "", label: "Post-deploy smoke tests" },
+  { value: "57%", unit: "", label: "Mobile smoke plan automated" },
 ];
 
 export const journey = [
@@ -32,10 +32,12 @@ export const journey = [
     where: "Remote · Sydney",
     period: "Jul 2026 – Nov 2026",
     points: [
-      "Led a distributed QA team while staying hands-on with automation, code reviews and the hardest defect investigations.",
+      "Managed a team of three QA engineers: one-to-ones, quarterly reviews, progression cases and coaching into AI-assisted ways of working. Set the hiring bar for QA roles and interviewed candidates.",
+      "Owned release quality across four products: UAT, regression, smoke tests and release sign-off. Stayed hands-on with automation, code reviews and the hardest defect investigations.",
       "Owned QA and automation strategy across web and mobile: KPIs, roadmaps, release standards and defect-escape metrics.",
       "Introduced structured release sign-off criteria and caught critical data-loss defects before a major release shipped.",
       "Built and deployed an AI-powered test authoring workflow connecting Jira, Qase, Claude and Slack, with coverage deduplication and human review before acceptance.",
+      "Built a product knowledge skill from about 4,400 test cases and the code module map that answers \"what does this change affect?\", and a UAT skill that grades testing notes with evidence, then explores to try to break the change.",
       "Built a regression management agent that creates iOS and Android regression runs in Qase from Slack requests and reports unmatched cases as coverage gaps, validated against runs of 413 and 430 cases.",
     ],
   },
@@ -46,7 +48,7 @@ export const journey = [
     period: "Sep 2022 – Jul 2026",
     points: [
       "Designed and built Playwright + TypeScript frameworks from scratch for web and API testing.",
-      "Expanded web coverage 2.5× while cutting regression from over 60 minutes to under 20.",
+      "Roughly tripled automated regression cases while making regression runs more than 66% faster.",
       "Found stored XSS, IDOR, authentication bypass and API data exposure issues through API and permissions testing.",
       "Owned UAT, release regression and post-deployment smoke verification.",
     ],
