@@ -36,7 +36,7 @@ export const journey = [
       "Built and deployed an AI test authoring workflow connecting Jira, Qase, Claude and Slack, with coverage deduplication and human review before acceptance.",
       "Built an AI impact-analysis skill from the full test case library and the code module map that answers \"what does this change affect?\", and a UAT skill that grades testing notes with evidence, then explores to try to break the change.",
       "Built a regression management agent that creates iOS and Android regression runs from Slack requests and reports unmatched cases as coverage gaps.",
-      "Introduced structured release sign-off criteria that stopped high-severity defects reaching production.",
+      "Introduced structured release sign-off criteria to reduce the risk of high-severity defects reaching production.",
       "Led and coached a team of three QA engineers, including AI-assisted ways of working, and set the hiring bar for QA roles.",
     ],
   },

@@ -73,7 +73,7 @@ export class ProjectsPage {
       },
       {
         heading: "Set up test data through the API",
-        body: "Creating data by clicking through the UI is slow, and it makes every test depend on screens it isn't testing. Fixtures create data through the API, hand the test a typed object, and delete the data in a finally block so cleanup runs even when the test fails. Names combine the worker index, the retry number and a random suffix, so parallel workers, retries and concurrent CI runs don't collide.",
+        body: "Creating data by clicking through the UI is slow, and it makes every test depend on screens it isn't testing. Fixtures create data through the API, hand the test a typed object, and delete the data in a finally block so cleanup runs even when the test fails. Names combine the worker index, the retry number and a random suffix, so parallel workers, retries and concurrent CI runs each get distinct names.",
         code: {
           lang: "ts",
           file: "fixtures/index.ts",
@@ -321,7 +321,7 @@ export const config: WebdriverIO.Config = {
       },
       {
         heading: "Worker-scoped accounts, test-scoped data",
-        body: "Each Playwright worker gets its own account, created through the API and signed in once. Its session is saved per worker, so no two workers ever share a login. That isolates workers from each other, but not tests on the same worker, so every test still creates its own records with unique names (the seededProject fixture in case study 01) and cleans them up. The request context is disposed of when the worker finishes, and names include a UUID so concurrent CI machines can't collide.",
+        body: "Each Playwright worker gets its own account, created through the API and signed in once. Its session is saved per worker, so no two workers ever share a login. That isolates workers from each other, but not tests on the same worker, so every test still creates its own records with unique names (the seededProject fixture in case study 01) and cleans them up. The request context is disposed of when the worker finishes, and names include a UUID so they stay unique across concurrent CI machines.",
         code: {
           lang: "ts",
           file: "fixtures/worker-account.ts",
@@ -477,7 +477,7 @@ export default defineConfig({
       },
       {
         heading: "Pilot, then widen",
-        body: "I piloted the agent on one mobile app, then widened it to all four products within a week. Processing is idempotent, so running it twice never duplicates work. I also extended an existing interactive test-generation skill into an agent-compatible one with structured output, user-observable scope and stronger duplicate detection.",
+        body: "I piloted the agent on one mobile app, then widened it to all four products within a week. It's designed to be idempotent: it checks existing coverage before acting, so a repeat run doesn't create duplicate cases. I also extended an existing interactive test-generation skill into an agent-compatible one with structured output, user-observable scope and stronger duplicate detection.",
       },
       {
         heading: "The open-source version",
