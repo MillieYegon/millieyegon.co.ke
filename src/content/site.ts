@@ -20,7 +20,7 @@ export const profile = {
 
 export const headlineStats = [
   { value: ">66%", unit: "", label: "Faster regression runs" },
-  { value: "+200%", unit: "", label: "Automated regression cases" },
+  { value: "+76%", unit: "", label: "Automated regression cases" },
   { value: "+186%", unit: "", label: "Post-deploy smoke tests" },
   { value: "57%", unit: "", label: "Mobile smoke plan automated" },
 ];
@@ -47,7 +47,7 @@ export const journey = [
     period: "Sep 2022 – Jul 2026",
     points: [
       "Designed and built Playwright + TypeScript frameworks from scratch for web and API testing.",
-      "Roughly tripled automated regression cases while making regression runs more than 66% faster.",
+      "Grew automated regression coverage by 76% while making regression runs more than 66% faster.",
       "Led security-focused API and permissions testing: authorisation, IDOR, XSS and data exposure.",
       "Owned UAT, release regression and post-deployment smoke verification.",
     ],
@@ -81,7 +81,7 @@ export const expertise = [
   },
   {
     area: "Mobile automation",
-    items: ["Appium", "WebdriverIO", "React Native", "BrowserStack", "Bitrise", "Test ID conventions"],
+    items: ["Appium", "WebdriverIO", "React Native", "BrowserStack", "Bitrise", "Testability in app code"],
   },
   {
     area: "API & security",
@@ -93,7 +93,7 @@ export const expertise = [
   },
   {
     area: "AI-driven testing",
-    items: ["Claude Code skills", "MCP", "Test case generation", "Test impact analysis", "LLM evaluation"],
+    items: ["Claude Code", "Agent Skills", "MCP", "AI agents", "Context engineering", "LLM evaluation", "Braintrust"],
   },
   {
     area: "Quality leadership",

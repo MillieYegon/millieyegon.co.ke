@@ -21,10 +21,10 @@ export const caseStudies: CaseStudy[] = [
       "Designing and building a Playwright and TypeScript framework focused on reliability, maintainability, test isolation and efficient execution in CI/CD.",
     stack: ["Playwright", "TypeScript", "GitHub Actions", "Docker", "Qase", "Claude Code"],
     results: [
-      { value: "+200%", label: "automated regression cases" },
+      { value: "+76%", label: "automated regression cases" },
       { value: ">66%", label: "faster regression runs" },
       { value: "+186%", label: "smoke tests, still running in about 2 minutes" },
-      { value: ">70%", label: "of the suite's spec files written by me" },
+      { value: "73%", label: "of the suite's spec files written by me" },
     ],
     problem: [
       "Regression relied heavily on manual passes, and the automation that existed was hard to extend. Selectors were scattered across specs and tests shared accounts and data, so it was often unclear whether a failure meant a product bug or a problem with the suite.",
@@ -156,7 +156,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
       },
       {
         heading: "Fix flaky tests at the cause, not with retries",
-        body: "When the suite went parallel, new failures appeared that had nothing to do with the product. Parallel runs started hitting the dev environment's rate limit, so I added request backoff that respects it and sized the worker pool from the number of test accounts available, instead of picking a number. Other flakes I traced one at a time. One recurring failure turned out to be a test helper fighting a modal it had opened itself. Adding retries would have hidden it; fixing the helper removed it. I also added stable data-test attributes to the front-end components, so locators stopped depending on markup that changed with every redesign.",
+        body: "When the suite went parallel, new failures appeared that had nothing to do with the product. I made API requests resilient to environment limits and sized the worker pool from the test accounts available, instead of picking a number. Other flakes I traced one at a time to their root cause, several of them in the test code itself. Retries would have hidden them; fixing the cause removed them. I also added stable data-test attributes to the front-end components, so locators stopped depending on markup that changed with every redesign.",
       },
       {
         heading: "CI results drive release decisions",
@@ -164,7 +164,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
       },
     ],
     outcome: [
-      "Automated regression cases grew by about 200%, and I wrote more than 70% of the suite's spec files.",
+      "Automated regression coverage grew by 76%, and I wrote 73% of the suite's spec files.",
       "Regression runs became more than 66% faster, from over an hour to under 20 minutes (case study 03 explains how).",
       "The release smoke suite grew by 186% and still runs in about 2 minutes.",
       "API and UI tests share one client and one set of fixtures, so security and permissions checks (authorisation, IDOR, data exposure) sit next to the UI flows they protect.",
@@ -299,7 +299,7 @@ export const config: WebdriverIO.Config = {
     results: [
       { value: "60+ → <20", label: "minutes per regression run" },
       { value: ">66%", label: "faster feedback" },
-      { value: "+150%", label: "coverage over the same period" },
+      { value: "+76%", label: "automated regression coverage over the same period" },
     ],
     problem: [
       "A full web regression took more than an hour. Engineers stopped waiting for it, so it ran less often and caught problems later. Simply adding workers made things worse: tests shared accounts and records, so running them in parallel produced random failures.",
@@ -392,7 +392,7 @@ export default defineConfig({
     ],
     outcome: [
       "Regression dropped from over 60 minutes to under 20, short enough to run on every merge.",
-      "Coverage kept growing (about 150% over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
+      "Coverage kept growing (up 76% over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
       "Engineers wait for the result again, so problems are caught on the pull request that caused them.",
     ],
     lessons: [
@@ -418,26 +418,22 @@ export default defineConfig({
     approach: [
       {
         heading: "Replace a manual step with a reviewed agent",
-        body: "At Sitemate, updating Qase after a ticket reached UAT was a manual step that often got skipped. I designed and built a scheduled agent that does it instead. A Zapier timer finds tickets that moved to UAT. The agent drafts cases in Qase and posts one review card to the QA Slack channel, tagging the product's QA owner. A Slack reaction decides what happens next.",
+        body: "At Sitemate, writing test cases for changes reaching UAT was a manual step that often got skipped. I designed, built and deployed an agent workflow that does it instead, connecting issue tracking, specs and designs, and test management through MCP and workflow automation. The agent drafts; the product's QA owner reviews and decides.",
         code: {
           lang: "text",
-          file: "review flow",
-          source: `Timer (Zapier)
-  -> find tickets that moved to UAT
-  -> relevance gate: testable? already covered by regression?
-  -> check existing Qase coverage (tag search + full suite tree)
-  -> read linked specs and designs, save cases as DRAFTS
-  -> post one review card to the QA Slack channel, tag the QA owner
-
-Reaction (Zapier)
-  ✅  promote drafts to live cases and add them to the test plan
-  ✏️  regenerate from the reply in the thread
-  🗑️  delete the drafts`,
+          file: "workflow (conceptual)",
+          source: `Software change reaches UAT
+  -> relevance check: is there user-visible behaviour to test?
+  -> coverage analysis: what is already covered? (duplicate detection)
+  -> context retrieval: requirements, specs, designs
+  -> generate cases as structured, reviewable DRAFTS
+  -> human review: approve, request changes, or reject
+  -> approved cases join the maintained test library`,
         },
       },
       {
         heading: "Pilot, then widen",
-        body: "I iterated on the agent quickly over one week, piloted it on one mobile app, then widened it to all four products. It works out what to do from Qase coverage alone, so running it twice never duplicates work, and it needs no Jira sub-tasks or Jira writes. The case-writing skill it calls was first written by a colleague as an interactive tool. I turned it into a platform skill with an agent mode that stops at drafts, never prompts and returns structured output, and made most of its later changes, including concrete steps only, user-observable scope and stronger duplicate checks.",
+        body: "I piloted the agent on one mobile app, then widened it to all four products within a week. Processing is idempotent, so running it twice never duplicates work. I also extended an existing interactive test-generation skill into an agent-compatible one with structured output, user-observable scope and stronger duplicate detection.",
       },
       {
         heading: "The open-source version",
