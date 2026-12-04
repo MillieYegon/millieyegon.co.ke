@@ -42,9 +42,8 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4 text-muted">
             <p>
-              I’m an Electrical and Telecommunication Engineer by training. My career started in hardware and product testing at
-              M-KOPA, where I tested financed smartphones and pay-as-you-go solar systems, and moved into software quality engineering
-              and QA leadership at Sitemate.
+              My career started in hardware and product testing at M-KOPA, where I tested financed smartphones and pay-as-you-go
+              solar systems. From there I moved into software quality engineering and QA leadership at Sitemate.
             </p>
             <p>
               Over the past seven years I’ve worked across hardware, web, mobile and API testing. I’ve built automation frameworks from
