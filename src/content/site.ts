@@ -115,9 +115,9 @@ export const independentProjects: {
   {
     name: "Moek Farm",
     subtitle: "Digital dairy farm management",
-    status: "In active development",
+    status: "Live in production · actively developed",
     summary:
-      "A progressive web app to digitise the operations of my family’s dairy farm in Kenya. It’s also where I practise product development and quality engineering on a real product I own end to end.",
+      "A progressive web app that runs the day-to-day records of my family’s dairy farm in Kenya, in daily use by the people working on the farm. It’s also where I practise product development and quality engineering on a real product I own end to end.",
     built: [
       "Cow profiles with photos, and records for milk production, health, breeding and calving",
       "Health follow-ups, upcoming calvings and conception-rate tracking",
@@ -138,7 +138,7 @@ export const independentProjects: {
       "Exploring how AI agents and the Model Context Protocol (MCP) can make agricultural knowledge and data more accessible, contextual and actionable for African farmers.",
     built: [],
     vision:
-      "Connect farm operational data with agricultural research, local weather, animal health information and evidence-based farming practices to support better decisions. Moek Farm will be the first real-world environment for testing it.",
+      "Connect farm operational data with agricultural research, local weather, animal health information and evidence-based farming practices to support better decisions. Moek Farm, already in production, will be the first real-world environment for testing it.",
     focus: ["AI agents", "MCP", "Context engineering", "Data integration", "AI evaluation"],
   },
 ];

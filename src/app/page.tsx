@@ -113,7 +113,7 @@ export default function Home() {
       </Section>
 
       <Section id="projects" eyebrow="Projects" title="Independent Projects & Open Source">
-        <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">In development</h3>
+        <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">Independent projects</h3>
         <div className="mb-12 grid gap-4 md:grid-cols-2">
           {independentProjects.map((p) => (
             <article key={p.name} className="flex flex-col rounded-2xl border border-line bg-surface p-6" data-test="independent-project">
