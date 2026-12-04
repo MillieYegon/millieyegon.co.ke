@@ -112,7 +112,7 @@ export { expect } from "@playwright/test";`,
       },
       {
         heading: "Specs that read like acceptance criteria",
-        body: "With setup in fixtures and mechanics in page objects, a spec is a few lines that product and design can review against the acceptance criteria. Assertions stay in the spec, so it's clear what each test checks.",
+        body: "With setup in fixtures and mechanics in page objects, a spec is a few lines that product and design can review against the acceptance criteria. Assertions stay in the spec, so it's clear what each test checks. This example is deliberately hybrid: the rename happens through the API as setup, because the rename form has UI tests of its own. The UI assertion checks the list shows the new name, and the API assertion checks the audit history recorded it.",
         code: {
           lang: "ts",
           file: "tests/projects.spec.ts",
@@ -131,10 +131,10 @@ test("a renamed project keeps its history", async ({ projectsPage, seededProject
       },
       {
         heading: "AI-assisted test automation with human oversight",
-        body: "At Sitemate I built a Claude Code skill, create-automated-test, that turns a manual test case from our test management tool into a Playwright test that follows the framework's conventions. It reads the case and the existing specs, page objects and fixtures, checks every locator against the application source, and presents a plan. It writes code only after a person confirms the plan. Anything it can't confirm, such as a missing locator or missing test data, is left as a TODO for a person instead of being guessed. New tests run several times before review as a first check for flakiness. That doesn't prove a test is stable, so flaky tests found later are still triaged like any other defect. The excerpt below comes from a generic version I rewrote for my public portfolio. It contains none of Sitemate's code or conventions.",
+        body: "At Sitemate I built a Claude Code skill that turns a manual test case from our test management tool into a Playwright test that follows the framework's conventions. It reads the case and the existing specs, page objects and fixtures, checks every locator against the application source, and presents a plan. It writes code only after a person confirms the plan. Anything it can't confirm, such as a missing locator or missing test data, is left as a TODO for a person instead of being guessed. New tests run several times before review as a first check for flakiness. That doesn't prove a test is stable, so flaky tests found later are still triaged like any other defect. The excerpt below comes from generate-playwright-test, a generic version I wrote for my public portfolio. It contains none of Sitemate's code or conventions.",
         code: {
           lang: "md",
-          file: "create-automated-test/SKILL.md (public portfolio version, excerpt)",
+          file: "generate-playwright-test/SKILL.md (public portfolio version, excerpt)",
           source: `## Rules while planning
 - Never skip a step. Each step is implemented, or the whole case is blocked.
 - "Any of A, B, C" means test all of them. No .first() standing in for a group.
@@ -165,7 +165,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
     ],
     outcome: [
       "Automated regression coverage grew by 76%, and I wrote 73% of the suite's spec files.",
-      "Regression runs became more than 66% faster, from over an hour to under 20 minutes (case study 03 explains how).",
+      "Regression execution time fell by more than 66% (case study 03 explains how).",
       "The release smoke suite grew by 186% and still runs in about 2 minutes.",
       "API and UI tests share one client and one set of fixtures, so security and permissions checks (authorisation, IDOR, data exposure) sit next to the UI flows they protect.",
       "With the conventions written into a skill, AI drafts new tests in the house style, and a person reviews the plan before any code is written.",
@@ -183,11 +183,11 @@ Then type-check and run the new tests with --repeat-each=3.`,
     stack: ["Appium", "WebdriverIO", "TypeScript", "BrowserStack", "Bitrise", "React Native"],
     results: [
       { value: "57%", label: "of the smoke plan automated" },
-      { value: ">55%", label: "of the second app's spec files written by me" },
-      { value: "100%", label: "of critical-path regression scenarios audited for feasibility" },
+      { value: "Cross-platform", label: "one set of specs for Android and iOS" },
+      { value: "CI-ready", label: "local devices and BrowserStack real devices" },
     ],
     problem: [
-      "Mobile regression for a React Native field app was almost entirely manual and took a large share of every release cycle. Elements had no stable identifiers, so early automation attempts broke on every build.",
+      "Mobile regression for a React Native field app was mostly manual, which lengthened release cycles. Many elements had no stable identifiers, so selectors based on visible text broke whenever copy or layout changed.",
       "Before writing code I needed to know which scenarios were worth automating, what the app needed to become testable, and what device infrastructure that implied.",
     ],
     approach: [
@@ -201,17 +201,19 @@ Then type-check and run the new tests with --repeat-each=3.`,
       },
       {
         heading: "A test ID convention developers actually adopt",
-        body: "Stable selectors are a product change, not a QA task. I proposed a small naming convention and a helper so every platform resolves the same ID the same way, and added testIDs to key screens myself. In the shared React Native component library, I gave every table cell type and column header a unique, required testID, so both apps can find table content without relying on visible text.",
+        body: "Testability is a shared engineering responsibility, so I contributed to the app code directly. I proposed a small naming convention and a helper so every platform resolves the same ID the same way, and added testIDs to key screens myself. In the shared React Native component library, I gave every table cell type and column header a unique, required testID, so both apps can find table content without relying on visible text.",
         code: {
           lang: "ts",
           file: "support/selectors.ts",
           source: `// Convention: <screen>.<element>[.<qualifier>]  e.g. "form.submit", "list.item.3"
-// React Native: <Pressable testID="form.submit" accessibilityLabel="form.submit" />
+// React Native: <Pressable testID="form.submit" accessibilityLabel="Submit form" />
+// testID stays a test hook; accessibilityLabel stays human-readable for screen readers.
 
-export function byId(id: string) {
-  // Android exposes testID as resource-id; iOS as accessibility id.
+export function byId(id: string): string {
+  // React Native 0.64+ maps testID to the Android resource-id and the iOS
+  // accessibility identifier. Exact match, so no regex and nothing to escape.
   return driver.isAndroid
-    ? \`android=new UiSelector().resourceIdMatches(".*\${id}$")\`
+    ? \`android=new UiSelector().resourceId("\${id}")\`
     : \`~\${id}\`;
 }`,
         },
@@ -252,26 +254,33 @@ export class FormScreen {
       },
       {
         heading: "One config, two execution targets",
-        body: "The same specs run on a local emulator for fast feedback and on BrowserStack real devices in CI (Bitrise), selected by an environment variable rather than duplicated configs.",
+        body: "The same specs run locally on an Android emulator or iOS simulator for fast feedback, and on BrowserStack real devices in CI (Bitrise). Two environment variables pick the target and platform, rather than duplicated configs.",
         code: {
           lang: "ts",
           file: "wdio.conf.ts",
           source: `const target = process.env.TARGET ?? "local"; // "local" | "browserstack"
-const platform = process.env.PLATFORM ?? "android";
+const ios = process.env.PLATFORM === "ios";   // default: android
 
-const capabilities = {
-  local: [{ platformName: "Android", "appium:automationName": "UiAutomator2", "appium:app": "./apps/app.apk" }],
-  browserstack: [{
-    platformName: platform === "ios" ? "iOS" : "Android",
-    "appium:app": process.env.BS_APP_URL,
-    "bstack:options": { deviceName: platform === "ios" ? "iPhone 15" : "Google Pixel 8", buildName: process.env.BUILD_ID },
-  }],
-}[target];
+const local = ios
+  ? { platformName: "iOS", "appium:automationName": "XCUITest",
+      "appium:deviceName": "iPhone 15", "appium:app": "./apps/App.app" } // simulator build
+  : { platformName: "Android", "appium:automationName": "UiAutomator2",
+      "appium:app": "./apps/app.apk" };
+
+const browserstack = {
+  platformName: ios ? "iOS" : "Android",
+  "appium:automationName": ios ? "XCUITest" : "UiAutomator2",
+  "appium:app": process.env.BS_APP_URL, // uploaded build: .ipa or .apk
+  "bstack:options": {
+    deviceName: ios ? "iPhone 15" : "Google Pixel 8",
+    buildName: process.env.BUILD_ID,
+  },
+};
 
 export const config: WebdriverIO.Config = {
   runner: "local",
   specs: ["./tests/**/*.spec.ts"],
-  capabilities,
+  capabilities: [target === "browserstack" ? browserstack : local],
   services: target === "browserstack" ? ["browserstack"] : ["appium"],
   framework: "mocha",
   reporters: ["spec"],
@@ -283,26 +292,26 @@ export const config: WebdriverIO.Config = {
       "A prioritised automation roadmap based on real scenario data instead of guesswork.",
       "57% of the smoke plan automated, with coverage reporting traced to the specs that run.",
       "Reusable screen objects, and testIDs built into the shared component library so new screens are testable by default.",
-      "Specs that run unchanged on emulators and on real devices in CI, plus automation standards and PR reviews that kept the framework maintainable as more engineers contributed.",
+      "Specs that run unchanged on local emulators and simulators and on real devices in CI, plus automation standards and PR reviews that kept the framework maintainable as more engineers contributed.",
     ],
     lessons: [
-      "On mobile, testability work pays off more than test-writing work. Get the IDs in first.",
+      "Investing in testability early reduces the long-term cost of automation. Get the IDs in first.",
       "Offline and flaky-network behaviour is where field apps break. Test it on purpose.",
     ],
   },
   {
-    slug: "regression-60-to-20-minutes",
-    title: "Cutting regression from over 60 minutes to under 20",
+    slug: "faster-regression-with-test-isolation",
+    title: "Reducing regression execution time by over 66%",
     summary:
       "How making tests independent of each other unlocked parallel execution and cut web regression time by more than two thirds while coverage kept growing.",
     stack: ["Playwright", "TypeScript", "GitHub Actions", "API seeding"],
     results: [
-      { value: "60+ → <20", label: "minutes per regression run" },
-      { value: ">66%", label: "faster feedback" },
+      { value: ">66%", label: "reduction in regression execution time" },
       { value: "+76%", label: "automated regression coverage over the same period" },
+      { value: "Parallel", label: "isolated test execution" },
     ],
     problem: [
-      "A full web regression took more than an hour. Engineers stopped waiting for it, so it ran less often and caught problems later. Simply adding workers made things worse: tests shared accounts and records, so running them in parallel produced random failures.",
+      "A full web regression run was too slow to give quick feedback on a change. Simply adding workers made things worse: tests shared accounts and records, so running them in parallel produced random failures.",
       "The bottleneck was shared test data, not machine capacity.",
     ],
     approach: [
@@ -311,26 +320,48 @@ export const config: WebdriverIO.Config = {
         body: "I ranked specs by duration and failure rate from CI reports. A small number of long serial flows and UI-driven setup steps accounted for most of the runtime.",
       },
       {
-        heading: "Worker-scoped isolation",
-        body: "Each Playwright worker gets its own account and workspace, created once through the API and reused by every test on that worker. Tests on different workers can't touch each other's data, so parallelism becomes safe.",
+        heading: "Worker-scoped accounts, test-scoped data",
+        body: "Each Playwright worker gets its own account, created through the API and signed in once. Its session is saved per worker, so no two workers ever share a login. That isolates workers from each other, but not tests on the same worker, so every test still creates its own records with unique names (the seededProject fixture in case study 01) and cleans them up. The request context is disposed of when the worker finishes, and names include a UUID so concurrent CI machines can't collide.",
         code: {
           lang: "ts",
-          file: "fixtures/workspace.ts",
-          source: `import { test as base } from "@playwright/test";
-import { ApiClient } from "../api/client";
+          file: "fixtures/worker-account.ts",
+          source: `import { test as base, request } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import { ApiClient, type Account } from "../api/client";
 
-type WorkerFixtures = { workspace: { id: string; token: string } };
+type WorkerFixtures = { account: Account; workerStorageState: string };
 
 export const test = base.extend<{}, WorkerFixtures>({
-  workspace: [
-    async ({ playwright }, use, workerInfo) => {
-      const api = new ApiClient(await playwright.request.newContext());
-      const ws = await api.createWorkspace(\`w\${workerInfo.workerIndex}-\${Date.now()}\`);
+  // Every test in this worker starts signed in as this worker's own account.
+  storageState: ({ workerStorageState }, use) => use(workerStorageState),
+
+  account: [
+    async ({}, use, workerInfo) => {
+      const context = await request.newContext({ baseURL: workerInfo.project.use.baseURL });
+      const api = new ApiClient(context);
+      const account = await api.createAccount(\`e2e-w\${workerInfo.parallelIndex}-\${randomUUID()}\`);
       try {
-        await use(ws);
+        await use(account);
       } finally {
-        await api.deleteWorkspace(ws.id);
+        await api.deleteAccount(account.id);
+        await context.dispose();
       }
+    },
+    { scope: "worker" },
+  ],
+
+  workerStorageState: [
+    async ({ account }, use, workerInfo) => {
+      const file = path.join(workerInfo.project.outputDir, \`.auth/worker-\${workerInfo.parallelIndex}.json\`);
+      const context = await request.newContext({ baseURL: workerInfo.project.use.baseURL });
+      try {
+        await new ApiClient(context).signIn(account); // sets the session cookie
+        await context.storageState({ path: file });
+      } finally {
+        await context.dispose();
+      }
+      await use(file);
     },
     { scope: "worker" },
   ],
@@ -338,32 +369,27 @@ export const test = base.extend<{}, WorkerFixtures>({
         },
       },
       {
-        heading: "Log in once, not once per test",
-        body: "Authentication runs in a setup project and saves storage state. Every test starts already signed in, instead of repeating the login flow in each test.",
+        heading: "Sign in once per worker, not once per test",
+        body: "Signing in through the API once per worker replaces a UI login in every test. The config stays small: no shared storage state file and no setup project, because each worker builds its own session. In CI each shard writes a blob report for merging later.",
         code: {
           lang: "ts",
           file: "playwright.config.ts",
-          source: `import { defineConfig } from "@playwright/test";
+          source: `import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 4 : undefined,
   retries: process.env.CI ? 1 : 0,
-  reporter: [["html"], ["github"]],
-  projects: [
-    { name: "setup", testMatch: /auth\\.setup\\.ts/ },
-    {
-      name: "chromium",
-      dependencies: ["setup"],
-      use: { storageState: ".auth/user.json" },
-    },
-  ],
+  // Shards write blob reports; the merge job turns them into one HTML report.
+  reporter: process.env.CI ? [["blob"], ["github"]] : [["html"]],
+  use: { baseURL: process.env.BASE_URL, trace: "on-first-retry" },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });`,
         },
       },
       {
         heading: "Shard in CI",
-        body: "With isolation in place, the suite splits across CI machines with a matrix. Each shard finishes in minutes and the reports merge into one.",
+        body: "With isolation in place, the suite splits across CI machines with a matrix. Each shard uploads its blob report, and a final job merges them into one HTML report, even when a shard fails.",
         code: {
           lang: "yaml",
           file: ".github/workflows/regression.yml",
@@ -382,7 +408,25 @@ export default defineConfig({
       - run: npx playwright test --shard=\${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: blob-\${{ matrix.shard }}, path: blob-report }`,
+        with:
+          name: blob-\${{ matrix.shard }}
+          path: blob-report
+          retention-days: 1
+
+  merge-reports:
+    if: always()
+    needs: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { path: all-blob-reports, pattern: blob-*, merge-multiple: true }
+      - run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/upload-artifact@v4
+        with: { name: html-report, path: playwright-report }`,
         },
       },
       {
@@ -391,9 +435,9 @@ export default defineConfig({
       },
     ],
     outcome: [
-      "Regression dropped from over 60 minutes to under 20, short enough to run on every merge.",
+      "Regression execution time fell by more than 66%.",
       "Coverage kept growing (up 76% over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
-      "Engineers wait for the result again, so problems are caught on the pull request that caused them.",
+      "Parallel failures now point to the product or a specific test, not to two tests fighting over the same data.",
     ],
     lessons: [
       "Parallelism is a data-design problem before it's an infrastructure problem.",
@@ -404,26 +448,26 @@ export default defineConfig({
     slug: "ai-test-case-generation",
     title: "Building an AI test case agent with human approval",
     summary:
-      "A scheduled agent that drafts test cases when a ticket reaches UAT, checks what's already covered, and waits for a person to approve them in Slack before anything reaches the regression suite.",
+      "An event-driven agent that drafts test cases when a change reaches UAT, checks what's already covered, and waits for a person to approve them before anything reaches the regression suite.",
     stack: ["Claude managed agents", "Agent Skills", "MCP", "Jira", "Qase", "Slack", "Zapier"],
     results: [
-      { value: "100%", label: "of new cases approved by a person before going live" },
+      { value: "100%", label: "human approval required before a case goes live" },
       { value: "1 → 4", label: "products covered after a one-product pilot" },
       { value: "1 week", label: "from first version to all products" },
     ],
     problem: [
-      "New features often ship without test cases, because writing them is the step QA skips under pressure. Regression suites fall behind the product, and when a bug escapes there's no case to point to.",
+      "Manual test authoring can become a bottleneck in fast-moving engineering teams. When time is short it's the step that slips, regression suites fall behind the product, and when a bug escapes there's no case to point to.",
       "Getting an LLM to write test cases is easy. Getting test cases a team will trust is harder: duplicates, vague steps and cases that test nothing visible all erode confidence in the suite.",
     ],
     approach: [
       {
         heading: "Replace a manual step with a reviewed agent",
-        body: "At Sitemate, writing test cases for changes reaching UAT was a manual step that often got skipped. I designed, built and deployed an agent workflow that does it instead, connecting issue tracking, specs and designs, and test management through MCP and workflow automation. The agent drafts; the product's QA owner reviews and decides.",
+        body: "At Sitemate I designed, built and deployed an agent workflow that drafts test cases as changes reach UAT, connecting issue tracking, specs and designs, and test management through MCP and workflow automation. The agent drafts; the product's QA owner reviews and decides.",
         code: {
           lang: "text",
           file: "workflow (conceptual)",
           source: `Software change reaches UAT
-  -> relevance check: is there user-visible behaviour to test?
+  -> triage: new cases | update existing cases | run existing regression only | nothing
   -> coverage analysis: what is already covered? (duplicate detection)
   -> context retrieval: requirements, specs, designs
   -> generate cases as structured, reviewable DRAFTS
@@ -441,7 +485,7 @@ export default defineConfig({
       },
       {
         heading: "Decide whether there's anything to test",
-        body: "The skill reads the ticket, acceptance criteria and linked specs and designs, through MCP or from pasted text. A relevance gate stops it early when the change has no user-visible behaviour, such as a dependency bump or a refactor.",
+        body: "The skill reads the ticket, acceptance criteria and linked specs and designs, through MCP or from pasted text, then triages the change. New behaviour needs new cases. Changed behaviour needs existing cases updated. A refactor or dependency bump writes no cases, but it can still break things, so the skill names the existing regression areas to run instead of reporting \"nothing to test\".",
       },
       {
         heading: "Check coverage before writing anything",
@@ -451,7 +495,8 @@ export default defineConfig({
           file: "generate-test-cases/SKILL.md (excerpt)",
           source: `## Steps
 1. Read the ticket, its acceptance criteria and any linked spec or design.
-2. Relevance gate: if nothing user-visible changes, stop and say why.
+2. Triage: new cases | update existing | run existing regression only | nothing.
+   A refactor or dependency bump writes no cases but names the regression to run.
 3. Coverage check: search existing cases by ticket key AND feature area.
    - Already covered      -> list the case IDs, write nothing
    - Partly covered       -> propose an update, not a new case
@@ -464,7 +509,7 @@ export default defineConfig({
       },
       {
         heading: "Drafts only, and a person decides",
-        body: "Everything is saved as a draft in the test management tool, or as Markdown or CSV if no tool is connected. A person approves, edits or rejects each case. In agent mode the same skill returns structured output for a scheduled workflow, for example a Zapier trigger when a ticket reaches UAT, with approval by Slack reaction.",
+        body: "Everything is saved as a draft in the test management tool, or as Markdown or CSV if no tool is connected. A person approves, edits or rejects each case. In agent mode the same skill returns structured output for an event-driven workflow with human approval.",
       },
     ],
     outcome: [
@@ -483,12 +528,12 @@ export default defineConfig({
     slug: "evaluating-ai-bug-severity",
     title: "Evaluating an AI bug severity grader",
     summary:
-      "The evaluation behind a severity-grading skill now deployed for every product team's triage agents, built to answer one question: can we trust an AI to set bug severity? Plus a public version you can run yourself.",
+      "Can we trust an AI to set bug severity? The evaluation method behind a severity-grading skill deployed for every product team's triage agents, plus an independent evaluation on public bug reports that you can run yourself.",
     stack: ["Claude", "Agent Skills", "LLM evaluation", "Braintrust", "Node.js"],
     results: [
-      { value: "~75%", label: "agreement with human grades on a human-checked set" },
       { value: "53% → 91%", label: "agreement after rewording the severity definitions" },
-      { value: "100%", label: "of suggestions accepted across two fresh batches" },
+      { value: "~75%", label: "agreement with human grades in production" },
+      { value: "67% · 93%", label: "exact · within one level on the public holdout" },
     ],
     problem: [
       "Severity drives triage, fix priority and quality metrics. As AI agents start triaging bugs, someone has to show that their severity calls match the team's standard.",
@@ -505,7 +550,7 @@ export default defineConfig({
       },
       {
         heading: "A public version you can run",
-        body: "The production data can't be shared, so I rebuilt the method in the open on public bug reports. The rest of this case study describes that version.",
+        body: "The production data can't be shared, so I rebuilt the method as an independent project on public bug reports. The rest of this case study describes that version. The grader is Claude, called through the Claude Code CLI; the published run is from 24 November 2026. That run didn't pin a model version, which is the first thing I'd change for reproducibility.",
       },
       {
         heading: "Use realistic data, graded the way a triager would see it",
@@ -513,7 +558,7 @@ export default defineConfig({
       },
       {
         heading: "Protect the holdout",
-        body: "Half the reports are a frozen holdout. Its hash is checked on every run, it runs only with a --final flag, and every look at it is logged. Tuning scores always look better, so only the holdout counts.",
+        body: "Half the reports (15 of 30) are a frozen holdout. Its hash is checked on every run, it runs only with a --final flag, and every look at it is logged. Tuning scores always look better, so only the holdout counts. The hash proves the data hasn't changed; it can't stop someone tuning against the holdout after seeing its results. The log makes every look visible, and the right response to a holdout miss is label review or a fresh holdout, not a prompt change.",
         code: {
           lang: "js",
           file: "src/holdout-guard.mjs (illustrative)",
@@ -534,7 +579,7 @@ export function loadHoldout({ final }) {
       },
       {
         heading: "Score misses, not only accuracy",
-        body: "Each run reports exact matches, within-one-level matches, a confusion matrix, and every miss with the grader's one-line reason. Reading the misses turned out to be the most useful part.",
+        body: "Each run reports exact matches, within-one-level matches, a confusion matrix, and every miss with the grader's one-line reason. Reading the misses turned out to be the most useful part. Direction matters too: grading a Major bug as Medium costs more than the reverse, so within one level is a diagnostic, not a pass mark. On the holdout, three of the five misses were over-grades and two were under-grades, one of them a Major graded as Medium.",
       },
     ],
     outcome: [

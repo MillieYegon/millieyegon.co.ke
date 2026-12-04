@@ -36,3 +36,10 @@ test("Verify that the description, sitemap and robots.txt are published", { tag:
   for (const study of caseStudies) expect(sitemap).toContain(study.slug);
   expect((await request.get(ROUTES.robots)).ok()).toBeTruthy();
 });
+
+test("Verify that the old regression case study URL redirects permanently to the new one", { tag: ["@regression", "@seo"] }, async ({ request }) => {
+  const response = await request.get(ROUTES.legacyRegressionCaseStudy, { maxRedirects: 0 });
+
+  expect(response.status()).toBe(308);
+  expect(response.headers()["location"]).toBe(ROUTES.regressionCaseStudy);
+});

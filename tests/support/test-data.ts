@@ -18,6 +18,9 @@ export const ROUTES = {
   home: "/",
   caseStudy: (slug: string) => `/case-studies/${slug}`,
   missingCaseStudy: "/case-studies/does-not-exist",
+  // Renamed case study; the old URL must keep working for anyone who saved it.
+  legacyRegressionCaseStudy: "/case-studies/regression-60-to-20-minutes",
+  regressionCaseStudy: "/case-studies/faster-regression-with-test-isolation",
   cv: profile.cvPath,
   sitemap: "/sitemap.xml",
   robots: "/robots.txt",
