@@ -1,5 +1,5 @@
 import { test, expect } from "../fixtures";
-import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, headlineStats, independentProjects, profile } from "../support/test-data";
+import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, headlineStats, independentProjects, profile, recommendations } from "../support/test-data";
 
 test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
   test.beforeEach(async ({ homePage }) => {
@@ -52,9 +52,20 @@ test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
     expect(download.suggestedFilename()).toMatch(/\.pdf$/);
   });
 
+  test("Verify that each recommendation is shown word for word with its paragraphs", async ({ homePage }) => {
+    await expect(homePage.recommendationCards).toHaveCount(recommendations.length);
+
+    for (const r of recommendations) {
+      const paragraphs = r.quote.split("\n\n");
+      paragraphs[0] = `“${paragraphs[0]}`;
+      paragraphs[paragraphs.length - 1] = `${paragraphs[paragraphs.length - 1]}”`;
+      await expect(homePage.recommendationParagraphs(r.name)).toHaveText(paragraphs);
+    }
+  });
+
   test("Verify that no empty recommendation quote is published", async ({ homePage }) => {
     for (const quote of await homePage.recommendationQuotes.all()) {
-      await expect(quote).not.toHaveText(/^“\s*”$/);
+      await expect(quote).not.toHaveText(/^[“”\s]*$/);
     }
   });
 });

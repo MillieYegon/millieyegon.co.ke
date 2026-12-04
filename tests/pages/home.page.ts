@@ -12,6 +12,7 @@ export class HomePage extends BasePage {
   readonly projectCards: Locator;
   readonly independentProjectCards: Locator;
   readonly recommendationQuotes: Locator;
+  readonly recommendationCards: Locator;
   readonly contactLinksList: Locator;
   readonly contactEmailLink: Locator;
   readonly contactLinkedInLink: Locator;
@@ -27,7 +28,8 @@ export class HomePage extends BasePage {
     this.caseStudyCards = page.getByTestId("case-study-card");
     this.projectCards = page.getByTestId("project-card");
     this.independentProjectCards = page.getByTestId("independent-project");
-    this.recommendationQuotes = page.getByTestId("recommendation").locator("blockquote");
+    this.recommendationCards = page.getByTestId("recommendation");
+    this.recommendationQuotes = this.recommendationCards.locator("blockquote");
     this.contactLinksList = page.getByTestId("contact-links");
     this.contactEmailLink = this.contactLinksList.getByRole("link", { name: "Email me" });
     this.contactLinkedInLink = this.contactLinksList.getByRole("link", { name: "LinkedIn" });
@@ -53,6 +55,14 @@ export class HomePage extends BasePage {
 
   independentProjectLinks(name: string): Locator {
     return this.independentProjectCard(name).getByRole("link");
+  }
+
+  recommendationCard(name: string): Locator {
+    return this.recommendationCards.filter({ hasText: name });
+  }
+
+  recommendationParagraphs(name: string): Locator {
+    return this.recommendationCard(name).locator("blockquote p");
   }
 
   caseStudyCard(title: string): Locator {

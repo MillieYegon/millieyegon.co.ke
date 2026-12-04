@@ -1,14 +1,15 @@
 // Expected content comes from the same source the site renders, so tests never drift from the copy.
 import { caseStudies } from "../../src/content/case-studies";
-import { headlineStats, independentProjects, profile } from "../../src/content/site";
+import { headlineStats, independentProjects, profile, recommendations } from "../../src/content/site";
 
-export { caseStudies, headlineStats, independentProjects, profile };
+export { caseStudies, headlineStats, independentProjects, profile, recommendations };
 
 export const HOME_SECTION_HEADINGS = [
   "From hardware labs to quality engineering",
   "Technical expertise",
   "Selected case studies",
   "Independent Projects & Open Source",
+  "What colleagues say",
   "Let’s connect",
 ] as const;
 

@@ -182,9 +182,17 @@ export const projects = [
   },
 ];
 
-// Paste the exact LinkedIn recommendation text. Entries with an empty quote are not rendered,
-// so nothing invented ever ships.
+// Exact LinkedIn recommendation text (November 2026), paragraphs separated by blank lines.
+// Never edit the wording. Entries with an empty quote are not rendered.
 export const recommendations: { quote: string; name: string; role: string }[] = [
-  { quote: "", name: "Hartley", role: "" },
-  { quote: "", name: "Cameron", role: "" },
+  {
+    name: "Cameron Bourke",
+    role: "Engineering Manager, Sitemate · managed Millicent directly",
+    quote: "I managed Millie as QA Manager at Sitemate, and she's one of the most capable professionals I've worked with.\n\nWhen our QA lead left mid-year, Millie stepped into the role with no backfill and made it her own. In her first week she replaced top-down daily priorities with a handover routine the team ran themselves, gave every tester clear ownership of a product, and spread automation work across the team so everyone could grow. She kept a player-coach mentality, still jumping into regressions when releases were under pressure, while coaching her team and handling difficult conversations with real care.\n\nI almost never had to chase her. I could hand her a problem and know it would be closed out, as she showed when she owned QA's response to a production incident and changed how we test so it couldn't happen again.\n\nMillie's team was instrumental in getting Storm, Sitemate's AI agent, into customers' hands. She led them through testing the launch of a whole new product category at the company, and they caught critical data-loss issues before it shipped.\n\nShe's just as quick to put AI to work herself, and to bring her team with her. She built an agent that scans Jira across four products and drafts missing test cases for product owners to approve. She ran Claude agents overnight to write automated tests in batches of 100, and built a bug-severity classifier that our internal agent now uses.\n\nUnder her leadership, mobile releases went from monthly to fortnightly, our web test automation suite grew 2.5x while its run time dropped from over an hour to under 20 minutes, and she set AI goals for every person on her team.\n\nAny team looking for a QA leader who raises the bar on quality and brings people along on AI would be lucky to have her.",
+  },
+  {
+    name: "Hartley Pike",
+    role: "CEO, Sitemate · senior to Millicent",
+    quote: "Millie was part of our QA team at Sitemate for four years, and I valued her reliability, ownership and care for the quality of our products. She took ownership of Dashpivot Web testing and helped improve how the team approached regression testing, including reusable test templates.\n\nShe was proactive about finding issues and following them through with product and engineering, rather than treating QA as a final box to tick. More recently, she also helped move our testing towards AI-assisted automation while keeping a practical focus on release priorities.\n\nMillie is someone you can count on, and I'd recommend her to a team looking for a thoughtful QA professional who takes pride in doing the job well.",
+  },
 ];

@@ -155,10 +155,18 @@ export default function Home() {
 
       {quotes.length > 0 && (
         <Section id="recommendations" eyebrow="Recommendations" title="What colleagues say">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid items-start gap-4 md:grid-cols-2">
             {quotes.map((q) => (
               <figure key={q.name} className="rounded-2xl border border-line bg-surface p-6" data-test="recommendation">
-                <blockquote className="text-ink">“{q.quote}”</blockquote>
+                <blockquote className="space-y-3 text-ink">
+                  {q.quote.split("\n\n").map((para, i, all) => (
+                    <p key={i}>
+                      {i === 0 && "“"}
+                      {para}
+                      {i === all.length - 1 && "”"}
+                    </p>
+                  ))}
+                </blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-medium text-ink">{q.name}</span>
                   {q.role && ` · ${q.role}`}
@@ -167,7 +175,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">
-            Full recommendations on <a className="underline" href={profile.linkedin}>LinkedIn</a>.
+            Both recommendations are on my <a className="underline" href={profile.linkedin}>LinkedIn profile</a>.
           </p>
         </Section>
       )}
