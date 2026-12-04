@@ -20,7 +20,7 @@ export const profile = {
 
 export const headlineStats = [
   { value: ">66%", unit: "", label: "Faster regression runs" },
-  { value: "+76%", unit: "", label: "Automated regression cases" },
+  { value: "2.5×", unit: "", label: "Automated regression coverage" },
   { value: "+186%", unit: "", label: "Post-deploy smoke tests" },
   { value: "73%", unit: "", label: "Web spec files authored" },
 ];
@@ -47,7 +47,7 @@ export const journey = [
     period: "Sep 2022 – Jul 2026",
     points: [
       "Designed and built Playwright + TypeScript frameworks from scratch for web and API testing.",
-      "Grew automated regression coverage by 76% while making regression runs more than 66% faster.",
+      "Grew automated regression coverage 2.5× while making regression runs more than 66% faster.",
       "Led security-focused API and permissions testing: authorisation, IDOR, XSS and data exposure.",
       "Owned UAT, release regression and post-deployment smoke verification.",
     ],

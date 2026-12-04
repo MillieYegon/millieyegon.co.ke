@@ -21,7 +21,7 @@ export const caseStudies: CaseStudy[] = [
       "Designing and building a Playwright and TypeScript framework focused on reliability, maintainability, test isolation and efficient execution in CI/CD.",
     stack: ["Playwright", "TypeScript", "GitHub Actions", "Docker", "Qase", "Claude Code"],
     results: [
-      { value: "+76%", label: "automated regression cases" },
+      { value: "2.5×", label: "automated regression coverage" },
       { value: ">66%", label: "faster regression runs" },
       { value: "+186%", label: "smoke tests, still running in about 2 minutes" },
       { value: "73%", label: "of the suite's spec files written by me" },
@@ -164,7 +164,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
       },
     ],
     outcome: [
-      "Automated regression coverage grew by 76%, and I wrote 73% of the suite's spec files.",
+      "Automated regression coverage grew 2.5×, and I wrote 73% of the suite's spec files.",
       "Regression execution time fell by more than 66% (case study 03 explains how).",
       "The release smoke suite grew by 186% and still runs in about 2 minutes.",
       "API and UI tests share one client and one set of fixtures, so security and permissions checks (authorisation, IDOR, data exposure) sit next to the UI flows they protect.",
@@ -307,7 +307,7 @@ export const config: WebdriverIO.Config = {
     stack: ["Playwright", "TypeScript", "GitHub Actions", "API seeding"],
     results: [
       { value: ">66%", label: "reduction in regression execution time" },
-      { value: "+76%", label: "automated regression coverage over the same period" },
+      { value: "2.5×", label: "automated regression coverage over the same period" },
       { value: "Parallel", label: "isolated test execution" },
     ],
     problem: [
@@ -436,7 +436,7 @@ export default defineConfig({
     ],
     outcome: [
       "Regression execution time fell by more than 66%.",
-      "Coverage kept growing (up 76% over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
+      "Coverage kept growing (2.5× over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
       "Parallel failures now point to the product or a specific test, not to two tests fighting over the same data.",
     ],
     lessons: [
