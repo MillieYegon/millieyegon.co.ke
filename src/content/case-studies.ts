@@ -21,10 +21,10 @@ export const caseStudies: CaseStudy[] = [
       "Designing and building a Playwright and TypeScript framework focused on reliability, maintainability, test isolation and efficient execution in CI/CD.",
     stack: ["Playwright", "TypeScript", "GitHub Actions", "Docker", "Qase", "Claude Code"],
     results: [
-      { value: "~3×", label: "automated regression cases" },
+      { value: "+200%", label: "automated regression cases" },
       { value: ">66%", label: "faster regression runs" },
-      { value: "~3×", label: "smoke tests, still running in about 2 minutes" },
-      { value: "73%", label: "of the suite's spec files written by me" },
+      { value: "+186%", label: "smoke tests, still running in about 2 minutes" },
+      { value: ">70%", label: "of the suite's spec files written by me" },
     ],
     problem: [
       "Regression relied heavily on manual passes, and the automation that existed was hard to extend. Selectors were scattered across specs and tests shared accounts and data, so it was often unclear whether a failure meant a product bug or a problem with the suite.",
@@ -160,13 +160,13 @@ Then type-check and run the new tests with --repeat-each=3.`,
       },
       {
         heading: "CI results drive release decisions",
-        body: "GitHub Actions runs the suite against each environment, posts a summary to Slack and sends results to Qase, so nightly regression reports itself and release decisions are based on a shared CI run rather than on results from someone's laptop. Running tests in Docker reduced differences between local and CI runs. Trace files can contain auth headers, so I redacted sensitive headers from them and removed auth tokens that had been committed.",
+        body: "GitHub Actions runs the suite against each environment, posts a summary to Slack and sends results to Qase, so nightly regression reports itself and release decisions are based on a shared CI run rather than on results from someone's laptop. Running tests in Docker reduced differences between local and CI runs. Trace files can contain auth headers, so I made sure sensitive headers are redacted before traces are stored.",
       },
     ],
     outcome: [
-      "Automated regression cases roughly tripled, and I wrote about three quarters (73%) of the suite's spec files.",
+      "Automated regression cases grew by about 200%, and I wrote more than 70% of the suite's spec files.",
       "Regression runs became more than 66% faster, from over an hour to under 20 minutes (case study 03 explains how).",
-      "The release smoke suite grew to nearly 3× as many high-signal tests and still runs in about 2 minutes on 4 workers.",
+      "The release smoke suite grew by 186% and still runs in about 2 minutes.",
       "API and UI tests share one client and one set of fixtures, so security and permissions checks (authorisation, IDOR, data exposure) sit next to the UI flows they protect.",
       "With the conventions written into a skill, AI drafts new tests in the house style, and a person reviews the plan before any code is written.",
     ],
@@ -179,12 +179,12 @@ Then type-check and run the new tests with --repeat-each=3.`,
     slug: "cross-platform-mobile-automation",
     title: "Building a cross-platform mobile automation framework",
     summary:
-      "Appium and WebdriverIO automation for two React Native apps, from a proof of concept on a physical device to suites that run on BrowserStack for every build, starting from an audit of 479 critical-path regression scenarios.",
+      "Appium and WebdriverIO automation for two React Native apps, from a proof of concept on a physical device to suites that run on BrowserStack for every build, starting from a feasibility audit of the critical-path regression suite.",
     stack: ["Appium", "WebdriverIO", "TypeScript", "BrowserStack", "Bitrise", "React Native"],
     results: [
-      { value: "479", label: "regression scenarios audited for feasibility" },
       { value: "57%", label: "of the smoke plan automated" },
-      { value: "~6×", label: "more smoke automation than Qase was reporting" },
+      { value: ">55%", label: "of the second app's spec files written by me" },
+      { value: "100%", label: "of critical-path regression scenarios audited for feasibility" },
     ],
     problem: [
       "Mobile regression for a React Native field app was almost entirely manual and took a large share of every release cycle. Elements had no stable identifiers, so early automation attempts broke on every build.",
@@ -193,7 +193,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
     approach: [
       {
         heading: "Audit first, automate second",
-        body: "I reviewed 479 critical-path regression scenarios and scored each for business risk, automation feasibility and infrastructure needs (offline mode, camera, push notifications). That produced a roadmap the team could commit to instead of a wish list.",
+        body: "I reviewed every critical-path regression scenario and scored each for business risk, automation feasibility and infrastructure needs (offline mode, camera, push notifications). That produced a roadmap the team could commit to instead of a wish list.",
       },
       {
         heading: "Prove it on a real device first",
@@ -244,11 +244,11 @@ export class FormScreen {
       },
       {
         heading: "Make results trustworthy",
-        body: "Every build now uploads to BrowserStack automatically, named after its release, and the suite writes JSON results for reporting. I fixed false results caused by an SSO alert and by login failures, and made Android app restarts reliable. On the second app I wrote more than half of the suite's spec files, covering form field data entry, navigation, photos, settings, and sync between the mobile and web apps.",
+        body: "Every build now uploads to BrowserStack automatically, named after its release, and the suite writes JSON results for reporting. I fixed authentication-related false failures and made Android app restarts reliable. On the second app I wrote over 55% of the suite's spec files, covering form field data entry, navigation, photos, settings, and sync between the mobile and web apps.",
       },
       {
-        heading: "Count what's really automated",
-        body: "Qase showed about 10% of the smoke cases as automated. When I mapped each spec to the cases it actually covers, 57% had a running test, nearly six times as many. The roadmap had been planned from the wrong number, so I corrected the automation status in Qase.",
+        heading: "Link every test to the case it covers",
+        body: "I mapped each spec to the test cases it covers and updated their automation status in the test management tool, so coverage reports reflect what actually runs and the roadmap is planned from accurate numbers.",
       },
       {
         heading: "One config, two execution targets",
@@ -281,7 +281,7 @@ export const config: WebdriverIO.Config = {
     ],
     outcome: [
       "A prioritised automation roadmap based on real scenario data instead of guesswork.",
-      "57% of the smoke plan automated, with Qase now reporting the true figure.",
+      "57% of the smoke plan automated, with coverage reporting traced to the specs that run.",
       "Reusable screen objects, and testIDs built into the shared component library so new screens are testable by default.",
       "Specs that run unchanged on emulators and on real devices in CI, plus automation standards and PR reviews that kept the framework maintainable as more engineers contributed.",
     ],
@@ -299,7 +299,7 @@ export const config: WebdriverIO.Config = {
     results: [
       { value: "60+ → <20", label: "minutes per regression run" },
       { value: ">66%", label: "faster feedback" },
-      { value: "2.5×", label: "coverage over the same period" },
+      { value: "+150%", label: "coverage over the same period" },
     ],
     problem: [
       "A full web regression took more than an hour. Engineers stopped waiting for it, so it ran less often and caught problems later. Simply adding workers made things worse: tests shared accounts and records, so running them in parallel produced random failures.",
@@ -392,7 +392,7 @@ export default defineConfig({
     ],
     outcome: [
       "Regression dropped from over 60 minutes to under 20, short enough to run on every merge.",
-      "Coverage kept growing (2.5× over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
+      "Coverage kept growing (about 150% over the same period) without runtime creeping back up, because new tests inherit isolation by default.",
       "Engineers wait for the result again, so problems are caught on the pull request that caused them.",
     ],
     lessons: [
@@ -408,7 +408,7 @@ export default defineConfig({
     stack: ["Claude managed agents", "Agent Skills", "MCP", "Jira", "Qase", "Slack", "Zapier"],
     results: [
       { value: "100%", label: "of new cases approved by a person before going live" },
-      { value: "4×", label: "product coverage after a one-product pilot" },
+      { value: "1 → 4", label: "products covered after a one-product pilot" },
       { value: "1 week", label: "from first version to all products" },
     ],
     problem: [
@@ -437,7 +437,7 @@ Reaction (Zapier)
       },
       {
         heading: "Pilot, then widen",
-        body: "I shipped 10 versions of the agent in one week (15 to 22 June 2026), piloted it on one mobile app, then widened it to all four products. It works out what to do from Qase coverage alone, so running it twice never duplicates work, and it needs no Jira sub-tasks or Jira writes. The case-writing skill it calls was first written by a colleague as an interactive tool. I turned it into a platform skill with an agent mode that stops at drafts, never prompts and returns structured output, and made most of its later changes, including concrete steps only, user-observable scope and stronger duplicate checks.",
+        body: "I iterated on the agent quickly over one week, piloted it on one mobile app, then widened it to all four products. It works out what to do from Qase coverage alone, so running it twice never duplicates work, and it needs no Jira sub-tasks or Jira writes. The case-writing skill it calls was first written by a colleague as an interactive tool. I turned it into a platform skill with an agent mode that stops at drafts, never prompts and returns structured output, and made most of its later changes, including concrete steps only, user-observable scope and stronger duplicate checks.",
       },
       {
         heading: "The open-source version",
@@ -475,7 +475,7 @@ Reaction (Zapier)
       "Test cases now keep pace with work reaching UAT across four products, without anyone opening a form.",
       "Fewer duplicate cases, because the coverage check runs before any drafting.",
       "A clear line of responsibility: the agent drafts and a person approves what goes into the suite.",
-      "The same human-in-the-loop design carried into a regression management agent that builds iOS and Android regression runs in Qase from Slack requests, validated against runs of 413 and 430 cases.",
+      "The same human-in-the-loop design carried into a regression management agent that builds iOS and Android regression runs in Qase from Slack requests and flags unmatched cases as coverage gaps.",
       "The open-source version is on GitHub with a synthetic ticket and the cases it produced.",
     ],
     lessons: [
@@ -490,7 +490,7 @@ Reaction (Zapier)
       "The evaluation behind a severity-grading skill now deployed for every product team's triage agents, built to answer one question: can we trust an AI to set bug severity? Plus a public version you can run yourself.",
     stack: ["Claude", "Agent Skills", "LLM evaluation", "Braintrust", "Node.js"],
     results: [
-      { value: "~75%", label: "agreement with human grades on 44 human-checked bugs" },
+      { value: "~75%", label: "agreement with human grades on a human-checked set" },
       { value: "53% → 91%", label: "agreement after rewording the severity definitions" },
       { value: "100%", label: "of suggestions accepted across two fresh batches" },
     ],
@@ -505,7 +505,7 @@ Reaction (Zapier)
       },
       {
         heading: "Evaluate it like any other system",
-        body: "At Sitemate I built graded datasets with frozen blind holdouts that were never tuned on, and took the skill through 13 versions. One finding mattered more than any prompt change: rewording the severity definitions with examples raised agreement from 53% to 91%. The final version matched human grades about 75% of the time on 44 human-checked bugs, and I accepted all of its suggestions across two fresh batches. Before merging, I redacted customer phone numbers from the eval fixtures.",
+        body: "At Sitemate I built graded datasets with frozen blind holdouts that were never tuned on, and iterated on the skill against them. One finding mattered more than any prompt change: rewording the severity definitions with examples raised agreement from 53% to 91%. The final version matched human grades about 75% of the time on a human-checked set, and I accepted all of its suggestions across two fresh batches. Eval fixtures were checked for personal data before merging.",
       },
       {
         heading: "A public version you can run",
@@ -542,7 +542,7 @@ export function loadHoldout({ final }) {
       },
     ],
     outcome: [
-      "The skill was merged and deployed as a platform skill on 10 November 2026, so every product team's triage and fix agents apply one severity standard.",
+      "The skill was deployed as a platform skill, so every product team's triage and fix agents apply one severity standard.",
       "In the public version, prompt v1 scored 80% exact and 93% within one level on tuning, and 67% exact and 93% within one level on the holdout.",
       "Several holdout misses were cases where the grader's reading was arguably better than my label. Those go to label review, not prompt changes.",
       "The tuning misses exposed two gaps in the rubric itself: crashes in one optional configuration with a working alternative, and breakage limited to one third-party integration.",
@@ -565,21 +565,21 @@ export function loadHoldout({ final }) {
       { value: "All products", label: "bugs analysed with one method" },
     ],
     problem: [
-      "As QA Manager I was asked whether quality was getting better. The usual answer came from a single field recording who found each bug. That reading overstated how many bugs QA caught, because it didn't consider whether a bug had already reached production.",
+      "As QA Manager I was asked whether quality was getting better. A common answer comes from a single field recording who found each bug, but that field can't tell you whether the bug had already reached production.",
       "Without a trustworthy measure, the team couldn't tell which practices were working or where to invest.",
     ],
     approach: [
       {
         heading: "Combine two facts, not one",
-        body: "I designed a four-tier escape measure that combines who found a bug with whether it was live in production, then applied it to bugs across every product. The difference from the one-field reading was large, and escapes rose with severity: the bugs that mattered most were the ones getting through.",
+        body: "I designed a four-tier escape measure that combines who found a bug with whether it was live in production, then applied it to bugs across every product. It also shows how escapes vary by severity, which matters more than the overall rate.",
       },
       {
         heading: "Compare teams to find what works",
-        body: "The mobile team caught far more of its defects before production, from a smaller bug population. Instead of treating that as a score, I used it as the model for the other teams to learn from.",
+        body: "The same measure applied to every team shows where practices are working. I used the strongest results as a model for other teams to learn from, rather than as a ranking.",
       },
       {
         heading: "Find the broken loop",
-        body: "Most escaped bugs were marked \"no new test case required\". The step that should turn an escaped bug into new coverage was effectively switched off. Closing that loop became my top recommendation.",
+        body: "Every escaped bug should end with a decision about new test coverage. Checking whether that step actually happens, and making it a required part of closing a bug, became my top recommendation.",
       },
       {
         heading: "Pick a guardrail the business already understands",
@@ -587,12 +587,12 @@ export function loadHoldout({ final }) {
       },
       {
         heading: "Fix the data at the source",
-        body: "Measures are only as good as the fields behind them. I ran severity and discovery-attribution audits that fixed how bugs were classified when they were filed, and audited each product's test suites into \"automatable now\", \"needs setup\" and \"not automatable\" to plan automation in releases of about 50 cases per product.",
+        body: "Measures are only as good as the fields behind them. I ran severity and discovery-attribution audits that fixed how bugs were classified when they were filed, and audited each product's test suites into \"automatable now\", \"needs setup\" and \"not automatable\" to plan automation in milestones.",
       },
     ],
     outcome: [
       "A baseline the business can track over time, with the method written down so anyone can reproduce it.",
-      "A clear top recommendation: every escaped bug gets a decision about new coverage, instead of a default \"no new test case\".",
+      "A clear top recommendation: every escaped bug gets an explicit decision about new coverage.",
       "An automation roadmap broken into milestones each product team can plan around.",
     ],
     lessons: [
