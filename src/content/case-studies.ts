@@ -131,10 +131,10 @@ test("a renamed project keeps its history", async ({ projectsPage, seededProject
       },
       {
         heading: "AI-assisted test automation with human oversight",
-        body: "At Sitemate I built a Claude Code skill that turns a manual test case from our test management tool into a Playwright test that follows the framework's conventions. It reads the case and the existing specs, page objects and fixtures, checks every locator against the application source, and presents a plan. It writes code only after a person confirms the plan. Anything it can't confirm, such as a missing locator or missing test data, is left as a TODO for a person instead of being guessed. New tests run several times before review as a first check for flakiness. That doesn't prove a test is stable, so flaky tests found later are still triaged like any other defect. The excerpt below comes from generate-playwright-test, a generic version I wrote for my public portfolio. It contains none of Sitemate's code or conventions.",
+        body: "At Sitemate I built a Claude Code skill that turns a manual test case from our test management tool into a Playwright test that follows the framework's conventions. It reads the case and the existing specs, page objects and fixtures, checks every locator against the application source, and presents a plan. It writes code only after a person confirms the plan. Anything it can't confirm, such as a missing locator or missing test data, is left as a TODO for a person instead of being guessed. New tests run several times before review as a first check for flakiness. That doesn't prove a test is stable, so flaky tests found later are still triaged like any other defect. The condensed rules below come from generate-playwright-test, a generic version I wrote for my public portfolio. It contains none of Sitemate's code or conventions.",
         code: {
           lang: "md",
-          file: "generate-playwright-test/SKILL.md (public portfolio version, excerpt)",
+          file: "generate-playwright-test/SKILL.md (public version, condensed)",
           source: `## Rules while planning
 - Never skip a step. Each step is implemented, or the whole case is blocked.
 - "Any of A, B, C" means test all of them. No .first() standing in for a group.
@@ -182,7 +182,7 @@ Then type-check and run the new tests with --repeat-each=3.`,
       "Appium and WebdriverIO automation for two React Native apps, from a proof of concept on a physical device to suites that run on BrowserStack for every build, starting from a feasibility audit of the critical-path regression suite.",
     stack: ["Appium", "WebdriverIO", "TypeScript", "BrowserStack", "Bitrise", "React Native"],
     results: [
-      { value: "57%", label: "of the smoke plan automated" },
+      { value: ">55%", label: "of the second app's spec files written by me" },
       { value: "Cross-platform", label: "one set of specs for Android and iOS" },
       { value: "CI-ready", label: "local devices and BrowserStack real devices" },
     ],
@@ -290,7 +290,7 @@ export const config: WebdriverIO.Config = {
     ],
     outcome: [
       "A prioritised automation roadmap based on real scenario data instead of guesswork.",
-      "57% of the smoke plan automated, with coverage reporting traced to the specs that run.",
+      "Smoke automation coverage reported accurately, traced to the specs that actually run.",
       "Reusable screen objects, and testIDs built into the shared component library so new screens are testable by default.",
       "Specs that run unchanged on local emulators and simulators and on real devices in CI, plus automation standards and PR reviews that kept the framework maintainable as more engineers contributed.",
     ],
@@ -492,7 +492,7 @@ export default defineConfig({
         body: "Before drafting, it searches the existing library by ticket key and feature area. It writes only what's missing, proposes updates to cases that are now out of date, and suggests deprecating cases the new feature replaces. That way the library can shrink as well as grow.",
         code: {
           lang: "md",
-          file: "generate-test-cases/SKILL.md (excerpt)",
+          file: "generate-test-cases/SKILL.md (condensed)",
           source: `## Steps
 1. Read the ticket, its acceptance criteria and any linked spec or design.
 2. Triage: new cases | update existing | run existing regression only | nothing.

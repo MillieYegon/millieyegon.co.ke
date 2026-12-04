@@ -22,7 +22,7 @@ export const headlineStats = [
   { value: ">66%", unit: "", label: "Faster regression runs" },
   { value: "+76%", unit: "", label: "Automated regression cases" },
   { value: "+186%", unit: "", label: "Post-deploy smoke tests" },
-  { value: "57%", unit: "", label: "Mobile smoke plan automated" },
+  { value: "73%", unit: "", label: "Web spec files authored" },
 ];
 
 export const journey = [
