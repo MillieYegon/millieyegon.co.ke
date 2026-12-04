@@ -1,5 +1,5 @@
 import { test, expect } from "../fixtures";
-import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, headlineStats, profile } from "../support/test-data";
+import { HOME_SECTION_HEADINGS, ROUTES, caseStudies, headlineStats, independentProjects, profile } from "../support/test-data";
 
 test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
   test.beforeEach(async ({ homePage }) => {
@@ -24,6 +24,17 @@ test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
 
   test("Verify that there is one card per case study", async ({ homePage }) => {
     await expect(homePage.caseStudyCards).toHaveCount(caseStudies.length);
+  });
+
+  test("Verify that each project in development shows its status and only what is built", async ({ homePage }) => {
+    await expect(homePage.independentProjectCards).toHaveCount(independentProjects.length);
+
+    for (const project of independentProjects) {
+      await expect(homePage.independentProjectStatus(project.name)).toHaveText(project.status);
+      await expect(homePage.independentProjectBuiltItems(project.name)).toHaveText(project.built);
+      // External links stay out until they are confirmed.
+      await expect(homePage.independentProjectLinks(project.name)).toHaveCount(0);
+    }
   });
 
   test("Verify that contact links point to email, LinkedIn and GitHub", async ({ homePage }) => {

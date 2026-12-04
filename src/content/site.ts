@@ -101,6 +101,48 @@ export const expertise = [
   },
 ];
 
+// Projects in development. "built" lists only what exists in the code today; "vision" is the plan.
+// No links until they're confirmed, and no metrics until there's real data behind them.
+export const independentProjects: {
+  name: string;
+  subtitle: string;
+  status: string;
+  summary: string;
+  built: string[];
+  vision: string;
+  focus: string[];
+}[] = [
+  {
+    name: "Moek Farm",
+    subtitle: "Digital dairy farm management",
+    status: "In active development",
+    summary:
+      "A progressive web app to digitise the operations of my family’s dairy farm in Kenya. It’s also where I practise product development and quality engineering on a real product I own end to end.",
+    built: [
+      "Cow profiles with photos, and records for milk production, health, breeding and calving",
+      "Health follow-ups, upcoming calvings and conception-rate tracking",
+      "Farm finance: income and expenses, including feed costs, cost per litre, and production-versus-sales reconciliation",
+      "Tasks with push-notification reminders",
+      "Owner and worker roles enforced with row-level security in the database",
+      "Unit tests, Playwright end-to-end tests in CI, and error monitoring",
+    ],
+    vision:
+      "One place for livestock records, milk production, breeding, animal health, feeding, expenses and farm performance.",
+    focus: ["Product development", "PWA", "Data management", "Operational analytics", "Quality engineering"],
+  },
+  {
+    name: "Moek Intelligence",
+    subtitle: "AI for agricultural decision-making",
+    status: "Early-stage, nothing released yet",
+    summary:
+      "Exploring how AI agents and the Model Context Protocol (MCP) can make agricultural knowledge and data more accessible, contextual and actionable for African farmers.",
+    built: [],
+    vision:
+      "Connect farm operational data with agricultural research, local weather, animal health information and evidence-based farming practices to support better decisions. Moek Farm will be the first real-world environment for testing it.",
+    focus: ["AI agents", "MCP", "Context engineering", "Data integration", "AI evaluation"],
+  },
+];
+
 export const projects = [
   {
     name: "Playwright framework",
@@ -124,7 +166,7 @@ export const projects = [
     name: "Bug severity eval",
     blurb: "A severity rubric, 30 labelled public bug reports, an LLM grading harness and a frozen holdout set.",
     href: "https://github.com/MillieYegon/qa-portfolio/tree/main/severity-eval",
-    tags: ["LLM evaluation", "Python"],
+    tags: ["LLM evaluation", "Node.js"],
   },
   {
     name: "Mobile automation guide",

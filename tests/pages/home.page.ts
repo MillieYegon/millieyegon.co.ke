@@ -10,6 +10,7 @@ export class HomePage extends BasePage {
   readonly statsList: Locator;
   readonly caseStudyCards: Locator;
   readonly projectCards: Locator;
+  readonly independentProjectCards: Locator;
   readonly recommendationQuotes: Locator;
   readonly contactLinksList: Locator;
   readonly contactEmailLink: Locator;
@@ -25,6 +26,7 @@ export class HomePage extends BasePage {
     this.statsList = page.getByTestId("stats");
     this.caseStudyCards = page.getByTestId("case-study-card");
     this.projectCards = page.getByTestId("project-card");
+    this.independentProjectCards = page.getByTestId("independent-project");
     this.recommendationQuotes = page.getByTestId("recommendation").locator("blockquote");
     this.contactLinksList = page.getByTestId("contact-links");
     this.contactEmailLink = this.contactLinksList.getByRole("link", { name: "Email me" });
@@ -35,6 +37,22 @@ export class HomePage extends BasePage {
 
   sectionHeading(name: string): Locator {
     return this.page.getByRole("heading", { level: 2, name, exact: true });
+  }
+
+  independentProjectCard(name: string): Locator {
+    return this.independentProjectCards.filter({ has: this.page.getByRole("heading", { name, exact: true }) });
+  }
+
+  independentProjectStatus(name: string): Locator {
+    return this.independentProjectCard(name).getByTestId("project-status");
+  }
+
+  independentProjectBuiltItems(name: string): Locator {
+    return this.independentProjectCard(name).getByTestId("project-built").getByRole("listitem");
+  }
+
+  independentProjectLinks(name: string): Locator {
+    return this.independentProjectCard(name).getByRole("link");
   }
 
   caseStudyCard(title: string): Locator {

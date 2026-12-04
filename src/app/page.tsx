@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { caseStudies } from "@/content/case-studies";
-import { expertise, headlineStats, journey, profile, projects, recommendations } from "@/content/site";
+import { expertise, headlineStats, independentProjects, journey, profile, projects, recommendations } from "@/content/site";
 
 export default function Home() {
   const quotes = recommendations.filter((r) => r.quote.trim());
@@ -112,7 +112,36 @@ export default function Home() {
         </p>
       </Section>
 
-      <Section id="projects" eyebrow="Open source" title="Open-source projects">
+      <Section id="projects" eyebrow="Projects" title="Independent Projects & Open Source">
+        <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">In development</h3>
+        <div className="mb-12 grid gap-4 md:grid-cols-2">
+          {independentProjects.map((p) => (
+            <article key={p.name} className="flex flex-col rounded-2xl border border-line bg-surface p-6" data-test="independent-project">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h4 className="text-lg font-semibold">{p.name}</h4>
+                  <p className="text-sm text-muted">{p.subtitle}</p>
+                </div>
+                <span className="rounded-full border border-accent px-2.5 py-0.5 text-xs font-medium text-accent" data-test="project-status">
+                  {p.status}
+                </span>
+              </div>
+              <p className="mt-4 text-sm text-muted">{p.summary}</p>
+              {p.built.length > 0 && (
+                <>
+                  <p className="mt-5 text-sm font-semibold">Built so far</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted" data-test="project-built">
+                    {p.built.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                </>
+              )}
+              <p className="mt-5 text-sm font-semibold">{p.built.length > 0 ? "Where it’s going" : "The vision"}</p>
+              <p className="mt-2 text-sm text-muted" data-test="project-vision">{p.vision}</p>
+              <p className="mt-5 font-mono text-xs text-muted">{p.focus.join(" · ")}</p>
+            </article>
+          ))}
+        </div>
+        <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">Open source</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <a key={p.name} href={p.href} className="rounded-2xl border border-line bg-surface p-5 transition hover:border-accent" data-test="project-card">
