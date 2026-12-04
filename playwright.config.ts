@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 // Run against production with: BASE_URL=https://millieyegon.co.ke npm run test:e2e
-const baseURL = process.env.BASE_URL ?? `http://localhost:${PORT}`;
+const baseURL = process.env.BASE_URL || `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./tests/specs",
