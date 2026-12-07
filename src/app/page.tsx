@@ -17,6 +17,7 @@ export default function Home() {
         <p className="mt-3 text-xl font-medium sm:text-2xl" data-test="hero-title">{profile.title}.</p>
         <p className="mt-1 text-xl text-muted sm:text-2xl" data-test="hero-positioning">{profile.positioning}.</p>
         <p className="mt-6 max-w-2xl text-lg text-muted">{profile.summary}</p>
+        <p className="mt-3 font-mono text-sm text-muted" data-test="hero-location">{profile.location}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#case-studies" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white dark:text-bg">
             Read the case studies
@@ -42,19 +43,21 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4 text-muted">
             <p>
-              My career started in hardware and product testing at M-KOPA, where I tested financed smartphones and pay-as-you-go
-              solar systems. From there I moved into software quality engineering and QA leadership at Sitemate.
+              I started out testing circuit boards, and I’ve never lost the habit of wanting to understand how things work, why they
+              break and how they could be better.
             </p>
             <p>
-              Over the past seven years I’ve worked across hardware, web, mobile and API testing. I’ve built automation frameworks from
-              scratch and led work to improve regression coverage, release confidence and engineering efficiency.
+              One of the things I enjoy most about quality engineering is finding problems that teams have quietly learned to live
+              with and solving them rather than repeatedly dealing with their consequences.
             </p>
             <p>
-              I’m particularly interested in where AI and quality engineering meet: using AI to improve how we test, and finding
-              reliable ways to test AI-powered products.
+              I’m interested in how AI is changing engineering: using it to take on work that used to eat a team’s time, being honest
+              about whether it actually helped, and figuring out how to test AI-powered products themselves.
             </p>
             <p>
-              I care about the user experience, and I believe quality is an engineering responsibility, not only a QA one.
+              One of my personal projects is developing farm management software for my family’s dairy farm in Kenya, helping
+              digitise milk production records, herd health and breeding management. It’s a chance to take a product from idea to
+              everyday use, for users who will tell me exactly what they think.
             </p>
           </div>
           <ol className="relative space-y-8 border-l border-line pl-6" data-test="journey">

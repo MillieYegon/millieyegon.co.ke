@@ -7,6 +7,7 @@ export class HomePage extends BasePage {
   readonly heroHeading: Locator;
   readonly heroTitleText: Locator;
   readonly heroPositioningText: Locator;
+  readonly heroLocationText: Locator;
   readonly statsList: Locator;
   readonly caseStudyCards: Locator;
   readonly projectCards: Locator;
@@ -24,6 +25,7 @@ export class HomePage extends BasePage {
     this.heroHeading = page.getByRole("heading", { level: 1 });
     this.heroTitleText = page.getByTestId("hero-title");
     this.heroPositioningText = page.getByTestId("hero-positioning");
+    this.heroLocationText = page.getByTestId("hero-location");
     this.statsList = page.getByTestId("stats");
     this.caseStudyCards = page.getByTestId("case-study-card");
     this.projectCards = page.getByTestId("project-card");

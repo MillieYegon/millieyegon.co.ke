@@ -6,11 +6,12 @@ test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
     await homePage.open();
   });
 
-  test("Verify that the hero shows name, title, positioning and headline metrics", async ({ page, homePage }) => {
+  test("Verify that the hero shows name, title, positioning, location and headline metrics", async ({ page, homePage }) => {
     await expect(page).toHaveTitle(new RegExp(profile.title));
     await expect(homePage.heroHeading).toHaveText(profile.name);
     await expect(homePage.heroTitleText).toHaveText(`${profile.title}.`);
     await expect(homePage.heroPositioningText).toHaveText(`${profile.positioning}.`);
+    await expect(homePage.heroLocationText).toHaveText(profile.location);
     for (const stat of headlineStats) {
       await expect(homePage.statsList).toContainText(stat.value);
     }

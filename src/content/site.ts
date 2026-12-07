@@ -4,12 +4,12 @@
 export const profile = {
   name: "Millicent (Yegon) Chepkirui",
   shortName: "Millicent (Yegon) Chepkirui",
-  title: "Senior QA Engineer",
-  positioning: "Championing Quality and User Experience",
+  title: "Senior QA Engineer & QA Lead",
+  positioning: "I build the tools that make software easier to test and safer to release",
   tagline: "Test Automation & AI-Driven Quality Engineering",
-  location: "Nairobi, Kenya · working remotely across time zones",
+  location: "Kenya · Open to remote opportunities",
   summary:
-    "I have over seven years of experience across fintech, hardware and SaaS. I build web and mobile automation frameworks, improve release confidence, and use AI in testing workflows.",
+    "Over seven years of quality engineering experience across fintech, connected devices and SaaS. I build automation frameworks, develop AI-powered engineering tools and lead QA teams.",
   email: "millicentchepkirui11@gmail.com",
   linkedin: "https://www.linkedin.com/in/millicent-yegon",
   github: "https://github.com/MillieYegon",
@@ -19,10 +19,10 @@ export const profile = {
 };
 
 export const headlineStats = [
-  { value: ">66%", unit: "", label: "Faster regression runs" },
-  { value: "2.5×", unit: "", label: "Automated regression coverage" },
-  { value: "+186%", unit: "", label: "Post-deploy smoke tests" },
-  { value: "73%", unit: "", label: "Web spec files authored" },
+  { value: "66%+", unit: "", label: "Regression runtime reduction" },
+  { value: "2.5×", unit: "", label: "Regression coverage growth" },
+  { value: "+186%", unit: "", label: "Smoke test coverage growth" },
+  { value: "3", unit: "", label: "QA engineers led" },
 ];
 
 export const journey = [
@@ -114,10 +114,10 @@ export const independentProjects: {
 }[] = [
   {
     name: "Moek Farm",
-    subtitle: "Digital dairy farm management",
+    subtitle: "Farm management software for my family’s dairy farm",
     status: "Live in production · actively developed",
     summary:
-      "A progressive web app that runs the day-to-day records of my family’s dairy farm in Kenya, in daily use by the people working on the farm. It’s also where I practise product development and quality engineering on a real product I own end to end.",
+      "A progressive web app I’m building for my family’s dairy farm in Kenya. The people working on the farm use it every day to keep their records. It’s where I practise product development and quality engineering on software I design, build and test end to end.",
     built: [
       "Cow profiles with photos, and records for milk production, health, breeding and calving",
       "Health follow-ups, upcoming calvings and conception-rate tracking",
@@ -138,7 +138,7 @@ export const independentProjects: {
       "Exploring how AI agents and the Model Context Protocol (MCP) can make agricultural knowledge and data more accessible, contextual and actionable for African farmers.",
     built: [],
     vision:
-      "Connect farm operational data with agricultural research, local weather, animal health information and evidence-based farming practices to support better decisions. Moek Farm, already in production, will be the first real-world environment for testing it.",
+      "Connect farm operational data with agricultural research, local weather, animal health information and evidence-based farming practices to support better decisions. The Moek Farm app, already in production, will be the first real-world environment for testing it.",
     focus: ["AI agents", "MCP", "Context engineering", "Data integration", "AI evaluation"],
   },
 ];
