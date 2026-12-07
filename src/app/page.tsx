@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { caseStudies } from "@/content/case-studies";
-import { expertise, headlineStats, independentProjects, journey, profile, projects, recommendations } from "@/content/site";
+import { expertise, headlineStats, independentProjects, profile, projects, recommendations } from "@/content/site";
 
 export default function Home() {
   const quotes = recommendations.filter((r) => r.quote.trim());
@@ -82,23 +82,6 @@ export default function Home() {
         <p className="mt-6 text-sm text-muted">
           All code shown is original demonstration code written for this site. No employer code or confidential information is published.
         </p>
-      </Section>
-
-      <Section id="career" eyebrow="Career" title="Career journey">
-        <ol className="relative max-w-3xl space-y-8 border-l border-line pl-6" data-test="journey">
-          {journey.map((j) => (
-            <li key={j.role + j.period} className="relative">
-              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
-              <p className="font-mono text-xs text-muted">{j.period}</p>
-              <h3 className="mt-1 font-semibold">
-                {j.role} · <span className="text-muted">{j.org}</span>
-              </h3>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted">
-                {j.points.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
       </Section>
 
       <Section id="projects" eyebrow="Projects" title="Independent Projects & Open Source">

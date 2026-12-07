@@ -25,54 +25,6 @@ export const headlineStats = [
   { value: "3", unit: "", label: "QA engineers led" },
 ];
 
-export const journey = [
-  {
-    role: "QA Manager",
-    org: "Sitemate Technologies",
-    where: "Remote · Sydney",
-    period: "Jul 2026 – Nov 2026",
-    points: [
-      "Led and coached three QA engineers, set the hiring bar for QA roles, and owned release quality across four products.",
-      "Established automation roadmaps, quality metrics and structured release sign-off criteria.",
-      "Built and deployed AI-powered workflows for test authoring, impact analysis and regression management.",
-      "Stayed hands-on with automation, code reviews and complex defect investigations.",
-    ],
-  },
-  {
-    role: "QA Engineer",
-    org: "Sitemate Technologies",
-    where: "Remote · Sydney",
-    period: "Sep 2022 – Jul 2026",
-    points: [
-      "Built web and API automation frameworks from scratch using Playwright and TypeScript.",
-      "Expanded regression coverage while significantly reducing execution time.",
-      "Led security-focused testing across authentication, permissions and data exposure.",
-      "Owned UAT, release regression and post-deployment smoke verification.",
-    ],
-  },
-  {
-    role: "Product Test Engineer",
-    org: "M-KOPA",
-    where: "Nairobi",
-    period: "Jan 2019 – Feb 2022",
-    points: [
-      "Validated payment-driven device behaviour across financed smartphones and solar systems.",
-      "Led product validation from prototype through mass production.",
-      "Built manufacturing test tools and supported production in China.",
-    ],
-  },
-  {
-    role: "Early engineering career",
-    org: "Umeme Services · KenGen · Safaricom · EAPC",
-    where: "Kenya",
-    period: "2015 – 2019",
-    points: [
-      "Electrical engineering, power generation, telecommunications and manufacturing.",
-      "BSc Electrical & Telecommunication Engineering, Multimedia University of Kenya (2018).",
-    ],
-  },
-];
-
 export const expertise = [
   {
     area: "Web automation",
