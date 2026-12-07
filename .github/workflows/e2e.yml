@@ -21,7 +21,7 @@ jobs:
       - name: Run against local build (push/PR) or production (schedule)
         run: npx playwright test
         env:
-          BASE_URL: ${{ github.event_name == 'schedule' && 'https://millieyegon.co.ke' || '' }}
+          BASE_URL: ${{ github.event_name == 'schedule' && 'https://www.millieyegon.co.ke' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: playwright-report, path: playwright-report, retention-days: 14 }
