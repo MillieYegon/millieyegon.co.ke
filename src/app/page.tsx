@@ -40,8 +40,7 @@ export default function Home() {
       </section>
 
       <Section id="about" eyebrow="About me" title="From hardware labs to quality engineering">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
-          <div className="space-y-4 text-muted">
+        <div className="max-w-2xl space-y-4 text-muted">
             <p>
               I started out testing circuit boards, and I’ve never lost the habit of wanting to understand how things work, why they
               break and how they could be better.
@@ -59,36 +58,6 @@ export default function Home() {
               digitise milk production records, herd health and breeding management. It’s a chance to take a product from idea to
               everyday use, for users who will tell me exactly what they think.
             </p>
-          </div>
-          <ol className="relative space-y-8 border-l border-line pl-6" data-test="journey">
-            {journey.map((j) => (
-              <li key={j.role + j.period} className="relative">
-                <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
-                <p className="font-mono text-xs text-muted">{j.period}</p>
-                <h3 className="mt-1 font-semibold">
-                  {j.role} · <span className="text-muted">{j.org}</span>
-                </h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted">
-                  {j.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Section>
-
-      <Section id="expertise" eyebrow="Skills" title="Technical expertise">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {expertise.map((e) => (
-            <div key={e.area} className="rounded-2xl border border-line bg-surface p-5">
-              <h3 className="font-semibold">{e.area}</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {e.items.map((i) => (
-                  <li key={i} className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-ink">{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
       </Section>
 
@@ -113,6 +82,23 @@ export default function Home() {
         <p className="mt-6 text-sm text-muted">
           All code shown is original demonstration code written for this site. No employer code or confidential information is published.
         </p>
+      </Section>
+
+      <Section id="career" eyebrow="Career" title="Career journey">
+        <ol className="relative max-w-3xl space-y-8 border-l border-line pl-6" data-test="journey">
+          {journey.map((j) => (
+            <li key={j.role + j.period} className="relative">
+              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
+              <p className="font-mono text-xs text-muted">{j.period}</p>
+              <h3 className="mt-1 font-semibold">
+                {j.role} · <span className="text-muted">{j.org}</span>
+              </h3>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted">
+                {j.points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section id="projects" eyebrow="Projects" title="Independent Projects & Open Source">
@@ -152,6 +138,21 @@ export default function Home() {
               <p className="mt-2 text-sm text-muted">{p.blurb}</p>
               <p className="mt-4 font-mono text-xs text-muted">{p.tags.join(" · ")}</p>
             </a>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="expertise" eyebrow="Skills" title="Technical expertise">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {expertise.map((e) => (
+            <div key={e.area} className="rounded-2xl border border-line bg-surface p-5">
+              <h3 className="font-semibold">{e.area}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {e.items.map((i) => (
+                  <li key={i} className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-ink">{i}</li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </Section>

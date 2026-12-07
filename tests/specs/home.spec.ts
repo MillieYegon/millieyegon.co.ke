@@ -23,6 +23,10 @@ test.describe("Home page", { tag: ["@regression", "@home"] }, () => {
     }
   });
 
+  test("Verify that the main sections appear in order, with case studies before the career journey", async ({ page }) => {
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText([...HOME_SECTION_HEADINGS]);
+  });
+
   test("Verify that there is one card per case study", async ({ homePage }) => {
     await expect(homePage.caseStudyCards).toHaveCount(caseStudies.length);
   });

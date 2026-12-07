@@ -4,9 +4,10 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   ["About", "/#about"],
-  ["Expertise", "/#expertise"],
   ["Case studies", "/#case-studies"],
+  ["Career", "/#career"],
   ["Projects", "/#projects"],
+  ["Expertise", "/#expertise"],
   ["Contact", "/#contact"],
 ];
 

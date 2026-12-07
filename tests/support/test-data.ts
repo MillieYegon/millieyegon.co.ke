@@ -6,9 +6,10 @@ export { caseStudies, headlineStats, independentProjects, profile, recommendatio
 
 export const HOME_SECTION_HEADINGS = [
   "From hardware labs to quality engineering",
-  "Technical expertise",
   "Selected case studies",
+  "Career journey",
   "Independent Projects & Open Source",
+  "Technical expertise",
   "What colleagues say",
   "Let’s connect",
 ] as const;
